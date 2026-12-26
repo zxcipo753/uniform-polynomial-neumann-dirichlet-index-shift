@@ -2,23 +2,27 @@
   "title": "Uniform polynomial growth of the Neumann–Dirichlet index shift",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "version": "2.0.0",
   "publication_date": "2026-12-26",
   "language": "eng",
   "creators": [
     {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669", "affiliations": []},
     {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485", "affiliations": []}
   ],
-  "description": "<p>At the kth Dirichlet eigenvalue of a nonempty bounded open set, the excess of the number of Neumann variational levels over k is bounded below by a positive power of k. The bound holds at every index with a constant independent of the set. The powers are 1/10 in dimension three, every positive exponent below 1/4 in dimension four, and the reciprocal of (d+2)/(d−2) + 3/(d−1) in dimensions d ≥ 5. In dimension five this improves the uniform lower bound from order k<sup>1/6</sup> in <a href=\"https://doi.org/10.5281/zenodo.25645216\">Wu and Peng, Proposition 9</a> to order k<sup>12/37</sup>. A weighted operator on the frequency sphere relates the excess to a bilinear restriction estimate localized by chord length.</p><p>For bounded planar open sets with simply connected components the exponent 1/(2 × 10<sup>9</sup>) is admissible. On arbitrary planar open sets the shift has a correction given by the dimension of an orthogonal complement of gradients and rotated gradients. The proof combines a spectral cutoff argument for vector fields with an estimate for products of waves on sets of at most linear area growth.</p>",
+  "description": "<p>For every dimension d ≥ 3 and every 0 &lt; γ &lt; (d−2)/d, there is a constant c(d,γ) &gt; 0 such that at least k + ⌈c(d,γ) k<sup>γ</sup>⌉ Neumann variational levels lie at or below the kth Dirichlet eigenvalue. The same constant works for every nonempty bounded open set in ℝ<sup>d</sup> and every integer k ≥ 1. No boundary regularity, connectivity or compactness of the Neumann form embedding is required.</p><p>The new range includes every positive exponent below 1/3 in dimension three, below 1/2 in dimension four and below 3/5 in dimension five. The proof locates changes in the smoothed indicator of the set near grid crossings. A restricted projection estimate selects two caps on the frequency sphere that detect many of these changes simultaneously. This gives a lower bound for the trace norm of a weighted plane-wave operator.</p><p>In the plane the exponent 1/(2 × 10<sup>9</sup>) holds when every connected component is simply connected. For arbitrary nonempty bounded planar open sets the shift is at least max{1, ⌈c k<sup>γ</sup>⌉ − b} at this exponent. Here b is the dimension of the space of square-integrable vector fields orthogonal to both gradients of H₀¹ functions and right-angle rotations of gradients of H¹ functions. An infinite b gives the one-step comparison.</p>",
   "keywords": [
     "Laplacian",
     "Neumann eigenvalues",
     "Dirichlet eigenvalues",
     "spectral geometry",
+    "restricted projections",
+    "trace norms",
     "bilinear restriction",
     "refined Strichartz estimates"
   ],
   "related_identifiers": [
+    {"identifier": "https://github.com/zxcipo753/uniform-polynomial-neumann-dirichlet-index-shift", "relation": "isSupplementTo", "scheme": "url"},
     {"identifier": "10.5281/zenodo.25645216", "relation": "references", "scheme": "doi"}
   ]
 }

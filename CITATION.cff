@@ -8,17 +8,20 @@ authors:
     orcid: "https://orcid.org/0009-0008-3096-1669"
   - family-names: Peng
     given-names: Qian
-    email: qianpeng@student.unimelb.edu.au
+    email: zxcipo753@gmail.com
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-26"
+repository-code: "https://github.com/zxcipo753/uniform-polynomial-neumann-dirichlet-index-shift"
 keywords:
   - Laplacian
-  - eigenvalue comparison
   - Neumann eigenvalues
   - Dirichlet eigenvalues
-  - bilinear restriction
   - spectral geometry
+  - restricted projections
+  - trace norms
+  - bilinear restriction
+  - refined Strichartz estimates
 preferred-citation:
   type: unpublished
   title: "Uniform polynomial growth of the Neumann–Dirichlet index shift"
@@ -28,8 +31,10 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
     - family-names: Peng
       given-names: Qian
-      email: qianpeng@student.unimelb.edu.au
+      email: zxcipo753@gmail.com
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
+  version: "2.0.0"
   date-released: "2026-12-26"
+  url: "https://github.com/zxcipo753/uniform-polynomial-neumann-dirichlet-index-shift"

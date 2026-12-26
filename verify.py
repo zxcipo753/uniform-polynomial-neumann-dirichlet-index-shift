@@ -5,6 +5,7 @@ Run with Python 3.8+ and SymPy. No data files, network access or random input.
 The sign checks are polynomial certificates on whole parameter ranges.
 The matrix examples are regression tests, not proofs of analytic inequalities.
 """
+from fractions import Fraction
 from itertools import permutations, product
 from math import comb
 
@@ -23,17 +24,145 @@ def same(left, right):
     assert error == 0, (left, right, error)
 
 
-def positive(*values):
-    """Prove each rational function > 0 on x>=0, y>0 via its coefficients."""
+def positive(*values, extra=()):
+    """Check positivity on x>=0 with y and any extra variables positive."""
+    variables = (x, y) + extra
+    sample = dict.fromkeys(variables, 1)
+    sample[x] = 0
     for value in values:
         p, q = cancel(value).as_numer_denom()
-        if q.subs({x: 0, y: 1}) < 0:
+        if q.subs(sample) < 0:
             p, q = -p, -q
         for term in (p, q):
-            polynomial = Poly(term, x, y, domain=QQ)
+            polynomial = Poly(term, *variables, domain=QQ)
             assert all(c >= 0 for c in polynomial.coeffs()), (value, term)
             # At least one strictly positive monomial survives even at x=0.
-            assert polynomial.eval({x: 0, y: 1}) > 0, (value, term)
+            assert polynomial.eval(sample) > 0, (value, term)
+
+
+def trace_powers():
+    """Sections 2-6. Parametrize every 0 < gamma < (d-2)/d by y > 0."""
+    d = 3 + x
+    beta = (d - 1) / d
+    alpha = (d - 2) / d
+    gamma = alpha * y / (1 + y)
+    gap = cancel(alpha - gamma)
+    same(beta - alpha, 1 / d)
+    same(2 * beta - 1, alpha)
+    same(gamma / gap, y)
+    positive(gamma, gap, beta - alpha, 1 - beta)
+    assert [alpha.subs(x, i) for i in range(4)] == [Q(1, 3), half, Q(3, 5), Q(2, 3)]
+
+    # The chord density times m_0^2 has no singularity at either end.
+    same((d - 2) - (d - 1) + 2 * 2, 3)
+    positive((d - 3) / 2 + 2 * 2)
+    # A box costs L_0^(d-1) log^d and supplies L_0^d tests.
+    same((d - 1) * (d + 1) + d - d * (d + 1), -1)
+    same(d * beta, d - 1)
+
+    # Two evaluation norms contribute one squared norm in (6.3).
+    integrations = d + 2
+    row_cost = 2 * integrations
+    decay = (d - 1) / 2
+    positive(integrations - d, 2*d - decay - d, row_cost - 2*d)
+    same(1 - decay, -x/2)  # Nonpositive, with equality at d=3.
+    recovery = d - 2
+    cost = 2*d + recovery + row_cost
+    same(cost, 5*d + 2)
+
+    # Independent parameters for all N_0 > 16*cost/gap, 0 < tau < gap/16.
+    z, w = symbols("z w")
+    depth = 16 * cost / gap + z
+    tau = gap * w / (16 * (1 + w))
+    eps = gap / 4
+    loss = cancel((cost + depth * tau) / depth)
+    positive(depth - 2, tau, 1 - tau, gap/16 - tau,
+             eps/2 - loss, extra=(z, w))
+    index_power = 2 * (beta - eps) - 1
+    same(index_power, gamma + gap/2)
+    positive(index_power - gamma, alpha - index_power)
+    print("PASS  All d>=3 and 0<gamma<(d-2)/d, trace losses and strict index gain")
+    print("PASS  Upper limits 1/3, 1/2, 3/5, 2/3 for d=3,4,5,6, all excluded")
+
+
+def projections():
+    """The latitude maps and the powers in the crowding bound of Lemma 8."""
+    t, s, a = symbols("t s a")
+    curve = Matrix([t, t**2/2, t**3/6])
+    first, second = curve.diff(t), curve.diff(t, 2)
+    normal = first.cross(second)
+    assert normal == Matrix([t**2/2, -t, 1])
+    same(normal.dot(curve.diff(t, 3)), 1)
+    v = Matrix([1 - t**2, 2*t, 0]) / (1 + t**2)
+    same(v.dot(v), 1)
+    lam = s / (2*a)
+    for sign in (-1, 1):
+        endpoint = a*v + Matrix([0, 0, sign*s/2])
+        D = Matrix([[-lam/2, 0, sign*half], [0, -lam, 0], [lam, 0, sign]])
+        same(endpoint.dot(endpoint), a**2 + s**2/4)
+        same(D.det(), sign * lam**2)
+        for error in D*endpoint - s*normal/(1 + t**2):
+            same(error, 0)
+
+    # y/(1+y) runs over (0,1). The loss in (5.4) is 10^(10*3)*sqrt(zeta).
+    tau = y/(1 + y)
+    alpha = 2 - tau/8
+    root = tau / (8 * 10**30)
+    zeta = root**2
+    positive(alpha, 2 - alpha, 3 - alpha, root, zeta/2, 1 - zeta)
+    lower = 2 - 1 - alpha + 10**30 * root
+    upper = -1 + tau
+    same(lower, -1 + tau/4)
+    same(upper - lower, 3*tau/4)
+    positive(upper - lower)
+    print("PASS  Both latitude identities, osculating normal and crowding exponents")
+
+
+def grid_and_cut():
+    # Lemma 7. Enumerate nonconstant colorings, including tied populations.
+    count = 0
+    for dims in ((2, 2, 2), (3, 2, 2)):
+        grid = list(product(*(range(v) for v in dims)))
+        n = len(grid)
+        lines = []
+        for axis in range(3):
+            rows = {}
+            for i, point in enumerate(grid):
+                key = point[:axis] + point[axis+1:]
+                rows[key] = rows.get(key, 0) | (1 << i)
+            lines.append(list(rows.values()))
+        full = (1 << n) - 1
+        for bits in range(1, full):
+            count += 1
+            black = bin(bits).count("1")
+            m = min(black, n - black)
+            minority = bits if black == m else full ^ bits
+            hits = [sum(bool(mask & minority) for mask in row) for row in lines]
+            assert hits[0] * hits[1] * hits[2] >= m**2
+            axis = max(range(3), key=lambda j: Fraction(hits[j], len(lines[j])))
+            row = lines[axis]
+            occupied = Fraction(hits[axis], len(row))
+            mixed = Fraction(sum(0 < (mask & minority) < mask for mask in row), len(row))
+            assert occupied**3 >= Fraction(m, n)**2
+            assert mixed >= occupied - Fraction(m, n) > 0
+    assert count == 4348
+
+    # Lemma 5. Each region has a value and a gradient coordinate.
+    # u is zero in the second region and b_W(u-w,w)=0 by construction.
+    def form(a, b):
+        return a[0]*b[0] - a[1]*b[1] + a[2]*b[2] - a[3]*b[3]
+
+    for j in range(1, 101):
+        b = Q(j, 101)
+        w = (1, 4, b, 4*b)
+        u = (form(w, w), 0, 0, 0)
+        v = tuple(a - c for a, c in zip(u, w))
+        assert form(v, w) == 0 and form(u, u) > 0
+        lhs = v[0]**2 - v[1]**2
+        same(lhs, form(u, u) - form(w, w) - (w[2]**2 - w[3]**2))
+        gain = w[1]**2 + w[3]**2 - 2*(w[0]**2 + w[2]**2)
+        assert lhs >= form(u, u) + gain > form(u, u)
+    print("PASS  4348 grid colorings and 100 finite exterior form identities")
 
 
 def cap_powers(d, a):
@@ -73,21 +202,24 @@ def cap_powers(d, a):
     return rho, near
 
 
-def dimensions():
+def bilinear_comparison():
+    """Recover the middle column of (1.3) from Appendix A."""
     d = x + 3
     amin = (d + 2) / (d - 2)
     # All d >= 3 and all admissible nonendpoint a.
     rho, gain = cap_powers(d, amin + y)
     same((2 * amin / (amin + 1)), (d + 2) / d)
     positive(rho - (d + 2) / d, gain - 2 * (d - 2) / (d + 2))
-    print("PASS  General cap scaling, strict admissibility, both series and trace powers")
+    print("PASS  Appendix A cap scaling, strict admissibility, both series and trace powers")
 
     a3 = Q(17, 3)
     p3, _ = cap_powers(sp.Integer(3), a3)
     same(p3, Q(17, 10))
     # s^(3-5) integrated from M^(-1/3) to 1 loses M^(1/3).
     cutoff_loss = Q(-(3 - 5 + 1), 3)
-    same((1 - cutoff_loss) / (1 + a3), Q(1, 10))
+    gamma3 = (1 - cutoff_loss) / (1 + a3)
+    same(gamma3, Q(1, 10))
+    assert gamma3 < Q(1, 3)
     # y/(4+4y) parametrizes the entire open interval (0,1/4).
     eps = y / (4 * (1 + y))
     a4 = 3 + 8 * eps
@@ -101,7 +233,8 @@ def dimensions():
     same((1 - slack) / (1 + a4), gamma4)
     for d0 in [3, 4]:
         same(1 - d0 * Q(1, d0), 0)  # M u^d at u=c M^(-1/d)
-    print("PASS  d=3 gives 1/10 and d=4 gives 1/4-epsilon for 0<epsilon<1/4")
+    positive(Q(1, 4) - gamma4, half - Q(1, 4))
+    print("PASS  Bilinear comparison, d=3: 1/10 attained, d=4: 0<gamma<1/4")
 
     d = x + 5
     amin = (d + 2) / (d - 2)
@@ -124,10 +257,14 @@ def dimensions():
     positive(gain - half)
     gamma = cancel(1 / (a + small))
     same(gamma, 1 / target)
-    positive(gamma, (d - 1) / d - gamma, 1 - gamma)
+    limit = (d - 2) / d
+    same(gamma.subs(x, 0), Q(12, 37))
+    same(1/gamma - 1/limit, 2/(d - 2) + 3/(d - 1))
+    positive(gamma, limit - gamma, 1 - gamma)
     # Without a gain on the layer the same calculation forces the excluded a.
     same(target - 3 / (below + 3), amin)
-    print("PASS  All d>=5 by polynomial signs in d-5, including the gain over the global moment")
+    print("PASS  Bilinear comparison, d=5: 12/37 attained, "
+          "d>=6: ((d+2)/(d-2)+3/(d-1))^(-1) attained")
 
 
 def short_scales(beta):
@@ -397,7 +534,10 @@ def finite_models():
 
 if __name__ == "__main__":
     print("SymPy", sp.__version__)
-    dimensions()
+    trace_powers()
+    projections()
+    grid_and_cut()
+    bilinear_comparison()
     sparse_scales()
     rellich()
     finite_models()
