@@ -1,0 +1,1644 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniform polynomial growth of the Neumann--Dirichlet index shift},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Spectral inequalities for the Laplacian on bounded open sets}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dom}{Dom}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\skip\footins}{20pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{Uniform polynomial growth of the\\ Neumann--Dirichlet index shift}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a lower bound by a positive power of $k$ for the number of
+Neumann levels in excess of $k$ at or below the $k$th Dirichlet
+eigenvalue. The bound holds at every index, uniformly over bounded open
+sets in each dimension $d\ge3$, and over planar sets with simply
+connected components. The powers include $1/10$ in dimension three,
+every positive exponent below $1/4$ in dimension four, and
+$((d+2)/(d-2)+3/(d-1))^{-1}$ in higher dimensions.
+We use variational levels throughout. In dimensions at least three we
+estimate a weighted operator on the frequency sphere by bilinear
+restriction and retain the dependence on chord length in its trace
+pairings. In the plane we combine a vector field comparison near
+Dirichlet eigenvalues with an estimate for waves on sparse sets.
+\end{abstract}
+
+\section{The index shift}
+
+How many Neumann levels can one guarantee at or below a Dirichlet threshold
+if the open set may change with the index? For a nonempty bounded open
+set $\Omega\subset\R^d$ define $\lambda_j$ and $\mu_j$ by
+\[
+ \inf_{\substack{L\subset V\\ \dim L=j}}\ \sup_{0\ne u\in L}
+       \frac{\int_\Omega|\nabla u|^2\dd x}{\int_\Omega|u|^2\dd x},
+ \qquad j=1,2,\ldots,
+\]
+with $V=H^1_0(\Omega)$ and $V=H^1(\Omega)$, respectively. We count
+multiplicities, with $\mu_1=0$. We impose no compactness assumption on
+the Neumann form embedding.
+
+\begin{theorem}\label{th:main}
+Suppose $d\ge3$, or $d=2$ and every connected component of $\Omega$
+is simply connected. For every integer $k\ge1$ one has
+\begin{equation}\label{eq:main}
+              \mu_{k+\lceil c k^\gamma\rceil}(\Omega)
+                    \le \lambda_k(\Omega),
+\end{equation}
+where $c>0$ depends only on $d$ and the chosen exponent. One may take
+\begin{equation}\label{eq:exps}
+ \gamma=
+ \begin{cases}
+  1/(2\cdot 10^9),& d=2,\\
+  1/10,& d=3,\\
+  1/4-\varepsilon,\quad 0<\varepsilon<1/4,& d=4,\\
+  \displaystyle\left(\frac{d+2}{d-2}+\frac{3}{d-1}\right)^{-1},& d\ge5 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+The planar exponent records a choice of parameters in the proof.
+The theorem allows arbitrarily many components and requires no
+boundary regularity. In fact the planar hypothesis can be relaxed.
+Let $J(x_1,x_2)=(-x_2,x_1)$ and set
+\begin{equation}\label{eq:b}
+ b=\dim\big(\nabla H^1_0(\Omega)\oplus J\nabla H^1(\Omega)\big)^\perp
+ \quad\text{in }L^2(\Omega;\R^2).
+\end{equation}
+
+\begin{theorem}\label{th:plane}
+On any nonempty bounded planar open set one can replace the shift
+in \eqref{eq:main} by
+$\max\{1,\lceil c k^\gamma\rceil-b\}$, with absolute $c>0$ and
+$\gamma$ as in \eqref{eq:exps}. For $b=\infty$ this means one step.
+Every planar set with simply connected components has $b=0$.
+\end{theorem}
+
+\subsection{Earlier bounds and uniformity}
+
+Friedlander~\cite{Fr} proved a one-step comparison, for which
+Filonov~\cite{Fi} gave a plane-wave proof. Levine and Weinberger~\cite{LW}
+obtained a shift of $d$ for convex domains. For simply connected
+Lipschitz domains in the plane, Rohleder~\cite{Roh} obtained a shift
+of two by a vector field argument. Li, Tang, Wang and Zhang~\cite{LTWZ}
+give a strict two-step comparison on bounded planar Lipschitz open sets.
+For shifts growing with $d$, see Filonov~\cite{Large}. On arbitrary
+bounded open sets, our earlier work~\cite[Corollary~2]{WP} gives a shift
+of at least $\lceil\exp((d-30)/32)\rceil$, independent of $k$.
+
+For $d=5$, the same paper~\cite[\S11, Proposition~9, p.~19]{WP}
+gives a shift of at least $j+1$ whenever $j\ge1$ is an integer and
+$k\ge3200(7/5)^{5/2}j^6$. Theorem~\ref{th:main} improves the resulting
+uniform lower bound from order $k^{1/6}$ to order $k^{12/37}$.
+
+Freitas and Gama~\cite[Conjecture~1]{FG} ask for
+order $k^{1-1/d}$ with a dimensional constant at all indices. Their
+Theorem~A gives this order under a nonperiodicity hypothesis, excluding
+balls, for $k\ge k_*(\Omega)$. Their Theorem~2.1 gives a shift
+$\lfloor C_\Omega k^{1-3/d}\rfloor$ at all indices on Lipschitz domains
+in $d\ge4$. The underlying counting estimate of Safarov and
+Filonov~\cite[Theorem~4.1]{SF} involves the volume of an inner boundary
+layer and a domain-dependent constant. For smooth planar sets see also
+the fixed-set asymptotics in Hu, Huang and Zou~\cite[Corollary~1.4]{HHZ}.
+
+One source of domain dependence can be seen in the sphere operator
+of Safarov~\cite[\S2.3]{Sa}. Its kernel samples the Fourier transform
+of $\ind_\Omega$ at differences of unit vectors after rescaling.
+A unit-volume box of length $2\pi/s$ in one direction has a Fourier
+zero of length $s$ in that direction. Thus even at fixed volume there
+is no common positive radius on which the transform stays close to its
+value at the origin. We will get an integral lower bound at small
+frequencies from the Dirichlet subspace itself.
+
+The powers in Theorem~\ref{th:main} leave a gap to the conjectured
+order. To see the natural upper limit, take the unit cube. At energy
+$\lambda_k=\pi^2 R^2$ the two counts through this energy are lattice
+counts in the nonnegative and positive orthants of the ball of radius
+$R$. They differ by $O_d(R^{d-1})$ from the coordinate faces. The
+Dirichlet multiplicity at the threshold is also $O_d(R^{d-1})$, by
+fixing the first $d-1$ coordinates. Since $R\asymp_d k^{1/d}$, the
+excess over $k$ is $O_d(k^{1-1/d})$.
+
+\subsection{Outline}
+
+A putative reverse inequality fixes a scale at which the volume is
+comparable to $k$. The positive index of a plane-wave kernel then
+bounds the extra Neumann count from below. In dimensions $d\ge3$, two
+parallel chords with the same difference vector control the radial
+Fourier density. We use the coupling from~\cite[\S3, Lemma~5, p.~5]{WP} and
+give the weighted argument in full. Our estimate compares an
+operator norm to a power of the Hilbert--Schmidt norm of the same
+operator. A second use of the estimate, on individual chord lengths,
+is needed to obtain the displayed higher-dimensional exponent with
+a strictly admissible bilinear restriction estimate.
+
+On the circle the perpendicular space of a chord is a line, so the
+same coupling is unavailable. We group unit squares
+carrying appreciable area into clusters. On short clusters one can
+localize the coordinate commutator. Its use near a Dirichlet eigenvalue
+requires a bound for the number of nearly divergence-free vector
+fields, proved by a weak Rellich identity. A long cluster instead
+supplies many well-separated test balls. Sections~\ref{sec:sparse}
+and~\ref{sec:long} use their distribution to estimate a single trace
+pairing on the circle. The two arguments are alternatives. The only specialized
+harmonic analysis inputs are the bilinear restriction theorem
+of Candy~\cite{Candy} in higher dimensions and the theorems of
+Guth, Iosevich, Ou and Wang~\cite{GIOW} and Wang and Wu~\cite{WW}
+in the plane.
+
+\section{The comparison at unit energy}\label{sec:norm}
+
+Fix an integer $1\le G\le k$. Suppose $\lambda_k<\mu_{k+G}$ and
+choose $t$ strictly between these levels outside the Dirichlet spectrum.
+Extension by zero into an enclosing box gives both Poincar\'e's
+inequality and the compact embedding on $H^1_0$. The Dirichlet
+spectrum is therefore discrete and positive. Dilate by $\sqrt t$,
+which divides both Rayleigh quotients by $t$, and continue to write
+$\Omega$ for the resulting set. Write $\D,\N$ for the nonnegative
+self-adjoint operators of the Dirichlet and Neumann forms. Set
+\[
+ m=\rank\ind_{[0,1)}(\D),\qquad P=\ind_{[0,1]}(\N),\qquad n=\rank P .
+\]
+We have
+\begin{equation}\label{eq:budget}
+ 1\notin\sigma(\D),\qquad k\le m\le n\le k+G-1<2k .
+\end{equation}
+Indeed every finite-dimensional subspace of $\ran P$ has all quotients
+at most one, so the reverse gap forces $n\le k+G-1$, even if the
+Neumann operator has essential spectrum. Also $P$ is injective on
+the low Dirichlet space, since $H^1$ vectors in $\ker P$ have
+energy at least their squared norm.
+
+The operators commute with complex conjugation. We use complex spaces
+with inner products linear in the first slot. Conjugation-invariant
+spectral subspaces have the same complex dimension as the real dimension
+of their fixed parts. We write $B(u,v)$ for the polarization of
+$B[u]=V^{-1}(\|u\|_2^2-\|\nabla u\|_2^2)$, where $V=|\Omega|$.
+
+Let $\omega_d$ be the volume of the unit ball,
+and put $M=V\omega_d/(2\pi)^d$. Write $B_R$ for the ball of radius $R$
+about zero. Our transform is
+$\widehat h(z)=\int e^{iz\cdot x}h(x)\dd x$.
+With $\sigma$ the probability surface measure on $S^{d-1}$ define
+\[
+ F=V^{-1}\widehat{\ind_\Omega},\qquad
+ \Phi(s)=\int |F(se)|^2\dd\sigma(e),\qquad
+ \dd\nu(s)=d\,M s^{d-1}\Phi(s)\dd s .
+\]
+By Plancherel, $\nu$ is a probability measure. Constants in
+$\lesssim$ and $\asymp$ may depend on $d$ and the fixed exponents,
+and are independent of the set and the index.
+
+\begin{lemma}\label{lem:mass}
+Under \eqref{eq:budget},
+\[
+ M\asymp k,\qquad \nu([0,u])\gtrsim u^d \quad(0<u\le1).
+\]
+\end{lemma}
+\begin{proof}
+For $v\in H^1(\Omega)$ the spectral theorem gives
+\[
+ V B[v]=\|v\|_2^2-\|\nabla v\|_2^2\le\|Pv\|_2^2 .
+\]
+Integrate this inequality for $v(x)=e^{i\xi\cdot x}$ over $B_1$ in
+$\xi$. The left side gives $2V\omega_d/(d+2)$. Plancherel for an
+orthonormal basis of $\ran P$ extended by zero in $L^2$ bounds the
+right side by $(2\pi)^d n$. Hence $2M/(d+2)\le n$.
+
+Let $T$ be zero extension from $L^2(\Omega)$ followed by the unitary
+Fourier transform and restriction to $B_2$. Set $A=T^*T$. For each
+normalized low Dirichlet eigenfunction $\phi_i$, $i\le m$, the
+Fourier mass outside $B_2$ is less than $1/4$ by the gradient norm
+of its $H^1$ zero extension. Thus
+\[
+ \frac{9m}{16}\le\sum_{i\le m}\|A\phi_i\|_2^2
+ \le\tr A^2=\|TT^*\|_{\HS}^2
+ =\left(\frac M{\omega_d}\right)^2
+       \iint_{B_2^2}|F(p-q)|^2\dd p\dd q .
+\]
+Partition $B_2$ into at most $C_d u^{-d}$ grid cells of diameter
+at most $u$. The integrand is the Gram kernel of
+$e^{ip\cdot(x-y)}$ in $L^2(\Omega^2,\dd x\dd y/V^2)$.
+Cauchy--Schwarz applied to the sum of the vector integrals over the
+cells bounds the double integral by the number of cells times the
+sum of the within-cell integrals. This sum is at most
+\[
+ |B_2|\int_{|z|\le u}|F(z)|^2\dd z
+ =2^d\omega_d^2\,\nu([0,u])/M .
+\]
+Consequently $k\lesssim u^{-d}M\nu([0,u])$. Taking $u=1$ first gives
+the lower volume bound. The upper bound already proved gives the
+claim at every $u$.
+\end{proof}
+
+\subsection{The sphere operator}
+
+Write $i_+$ for the maximal dimension of a subspace on which a
+Hermitian form is positive definite. On $L^2(\sigma)$ put
+\[
+ Ef(x)=\int e^{-ip\cdot x}f(p)\dd\sigma(p),\qquad
+ K(p,q)=(1-p\cdot q)F(p-q),\qquad r=i_+(K).
+\]
+Here and below a kernel acts by integration in its second variable.
+The function $Ef$ is a smooth solution of $-\Delta Ef=Ef$. On
+$\Omega$ we have $\ip{Kf}{f}=B[Ef]$. Indeed, as a map into
+$L^2(\Omega,\dd x/V)$, $E$ has Hilbert--Schmidt norm one and
+\[
+ K=E^*E-\sum_{j=1}^d p_j E^*E p_j ,
+\]
+where $p_j$ also denotes multiplication by the coordinate. Both
+positive terms (taking the sum as one term) have trace one.
+Thus $K$ is trace class with trace zero. It is nonzero by continuity
+and $F(0)=1$. In particular $r\ge1$.
+
+The positive spectral space is invariant under
+$f(p)\mapsto\overline{f(-p)}$. Its fixed vectors give real waves,
+without doubling the dimension. The extension is injective on this
+space by positivity. By testing first against compactly supported
+functions and then using density, every such wave is $B$-orthogonal
+to $H^1_0(\Omega)$. Add the positive wave space to the $m$ low
+Dirichlet directions. Since $P$ is injective on any $B$-positive
+space, we obtain, first on finite-dimensional subspaces,
+\begin{equation}\label{eq:r}
+                 1\le r\le n-m<G .
+\end{equation}
+
+For an integer $N\ge0$ set
+\[
+ w_N(s)=(1-s^2/4)^N,\qquad L(p,q)=w_N(|p-q|)K(p,q),
+ \qquad H=\|L\|_{\HS}^2,\qquad X=M\sqrt H .
+\]
+The power $N$ will always be fixed independently of $M$. Since
+$w_N(|p-q|)=((1+p\cdot q)/2)^N$, the operator $L$ is a sum of
+nonnegative multiples of $p^\alpha Kp^\alpha$, $|\alpha|\le N$.
+Each summand has trace zero by the two Gram traces above, now weighted
+by $p^{2\alpha}$. Each monomial multiplier can be required to map a
+vector into the nonpositive subspace of $K$ at a cost of at most $r$
+linear conditions. Intersecting these subspaces and using
+Cauchy--Schwarz on the positive eigenvalues gives
+\begin{equation}\label{eq:trace}
+ i_+(L)\le\binom{N+d}{d}r,\qquad
+ \|L\|_1=2\tr L_+\le 2\sqrt{i_+(L)H}\lesssim_N\sqrt{rH},
+\end{equation}
+where $\|\cdot\|_1$ on operators denotes the trace norm.
+
+For independent $p,q$ with law $\sigma$, the direction of $p-q$ is
+uniform conditionally on $s=|p-q|$. Its length has density
+\begin{equation}\label{eq:chord}
+ a_d s^{d-2}(1-s^2/4)^{(d-3)/2},\qquad
+ a_d^{-1}=\int_{-1}^1(1-u^2)^{(d-3)/2}\dd u .
+\end{equation}
+This follows from the distribution of $u=p\cdot q=1-s^2/2$.
+In particular,
+\begin{equation}\label{eq:H}
+ H=\frac{a_d}{4dM}\int_0^2 s^3(1-s^2/4)^{2N+(d-3)/2}\dd\nu(s).
+\end{equation}
+The exponent before weighting in dimension two is $-1/2$.
+
+\section{Restriction estimates on the frequency sphere}\label{sec:bil}
+
+Throughout this section $d\ge3$. We first bound the Fourier mass on
+each sphere by the positive trace. The subsequent operator estimate
+will in turn bound this trace.
+
+\begin{lemma}[Parallel chords]\label{lem:chord}
+For $0<s\le\sqrt2$ one has
+\[
+ \frac{s^4}{4}w_N(s)^2\Phi(s)\le4(\tr L_+)^2 .
+\]
+Consequently
+\begin{equation}\label{eq:density}
+ \nu'(s)\lesssim_N \frac{rX^2}{M}s^{d-5}\quad (0<s\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the coupling of~\cite[\S3, Lemma~5, p.~5]{WP} for the weighted kernel.
+The finite-rank positive part has continuous eigenfunctions by the
+integral equation. Thus $L_+$ and $L_-=L_+-L$ both have continuous
+kernels. Testing against averages on shrinking caps shows that both
+kernels are positive semidefinite on any finite set of points. They
+have the same diagonal $\tau$, since $L(p,p)=0$. It is even by the
+real structure above and integrates to $\tr L_+$. The two-point
+minors give $|L(p,q)|\le2\sqrt{\tau(p)\tau(q)}$.
+
+Set $a=s/2$. Independently of a uniform direction $e$, sample $U$
+with the law of the absolute inner product of two independent uniform
+directions. In $e^\perp$ take a rotationally invariant pair of unit
+vectors $b_1,b_2$ with
+\[
+ b_1\cdot b_2=\frac{U-a^2}{1-a^2}.
+\]
+This is possible since $a^2\le1/2$ and $\dim e^\perp\ge2$. Put
+$p_i=ae+\sqrt{1-a^2}\,b_i$ and $q_i=-ae+\sqrt{1-a^2}\,b_i$.
+Both $p_1\cdot p_2$ and $q_1\cdot q_2$ equal $U$. Giving the second
+member of either pair an independent fair sign restores the product
+law, by orthogonal invariance and uniqueness of the invariant
+probability on each fixed-inner-product orbit. Evenness now gives
+$\E\tau(p_1)\tau(p_2)=\E\tau(q_1)\tau(q_2)=(\tr L_+)^2$.
+Before changing signs both differences equal $se$. Multiply the two
+kernel bounds and apply Cauchy--Schwarz in expectation. This proves
+the first assertion. Use \eqref{eq:trace} and $w_N(s)\ge(3/4)^N$
+through $s=1$ to get \eqref{eq:density}.
+\end{proof}
+
+\subsection{Transverse caps}
+
+Use $\rho$ for a Lebesgue exponent and put
+\begin{equation}\label{eq:rho}
+ \frac{d+2}{d}<\rho<2,\qquad
+ \theta=\frac2\rho-1,\qquad \rho'=\frac{\rho}{\rho-1},\qquad
+ \kappa_d(\rho)=d-1-\frac{d+1}{\rho}.
+\end{equation}
+If $f_1,f_2$ are supported in caps of chordal radius $\kappa D$,
+$0<D\le1$, whose centers are separated by a distance between
+$D/2$ and $\min(3D,3/2)$, then for small fixed $\kappa>0$,
+\begin{equation}\label{eq:candy}
+ \|Ef_1 Ef_2\|_{L^\rho(\R^d)}
+ \lesssim D^{\kappa_d(\rho)}\|f_1\|_2\|f_2\|_2 .
+\end{equation}
+One can reflect either support through zero if this is how the
+separation hypothesis is satisfied. Indeed replacing $f(p)$ by
+$\overline{f(-p)}$ conjugates the extension.
+
+Here are the hypotheses for Candy's bilinear theorem
+\cite[Assumption~1.1 and Theorem~1.2, (1.9)]{Candy}. Rotate so that the
+midpoint direction is the last coordinate axis. The centers project
+to $\pm v$ with $2|v|$ the center distance. The graph phase
+$\varphi(\xi)=\sqrt{1-|\xi|^2}$ on balls of radius $10\kappa D$
+about $\pm v$ has bounded surface Jacobian and uniformly bounded
+derivatives through order $5(d-1)$. Its two Hessian sizes $H_j$
+are comparable to one and the maximal cross difference $V_{\max}$
+of gradients is comparable to $D$. With $d_0=3\kappa D$ the projected
+data have diameter at most $d_0$ and their $d_0$-neighborhoods stay
+in the balls. The scales $V_{\max}/H_j$ and
+$(H_j/\|\nabla^l\varphi\|_\infty)^{1/(l-2)}$, $3\le l\le5(d-1)$,
+are at least $d_0$ upon reducing $\kappa$. This gives (A2).
+
+For (A1) take $\xi,\xi'$ in one ball with $h-\xi,h-\xi'$ in the
+other and equal values of $\varphi(z)+\varphi(h-z)$ at the two
+endpoints. The secant $u=\xi-\xi'$ is perpendicular to the segment
+average of $\nabla\varphi(z)-\nabla\varphi(h-z)$. Both this average
+and $\nabla\varphi(\xi)-\nabla\varphi(\eta)$ for \emph{any} $\eta$ in
+the other ball differ by $O(\kappa D)$ from the same center gradient
+difference, parallel to $v$ and of size $\asymp D$. Thus the component
+of $u$ along $v$ is $O(\kappa |u|)$. The Hessian
+$-I/\varphi-\xi\xi^{\mathsf T}/\varphi^3$ at either center acts by a
+nonzero scalar on $v^\perp$, preserves the radial line, and varies by
+$O(\kappa D)$ on each ball. Hence
+\[
+ |(\nabla\varphi(\xi)-\nabla\varphi(\xi'))\wedge
+   (\nabla\varphi(\xi)-\nabla\varphi(\eta))|\gtrsim D|u|.
+\]
+The other condition in (A1) follows by integrating the Hessian.
+These arguments work also for $D$ of order one. With $d-1$ spatial
+variables and both mixed exponents equal to $\rho$, Candy's strict
+condition is $(d+2)/(2\rho)<d/2$. After ordering the $H_j$, the
+scale factor in his estimate is
+\[
+ d_0^{d-(d+2)/\rho} V_{\max}^{1/\rho-1}
+ H_1^{1-2/\rho}(H_1/H_2)^{1/\rho-1/2}
+ \asymp D^{\kappa_d(\rho)} .
+\]
+Absorb the graph density into the data and apply spatial Plancherel
+to their initial values. Reversing all physical coordinates if
+necessary proves \eqref{eq:candy}.
+
+\subsection{The gain at a prescribed chord length}
+
+An estimate using only $\|\ind_\Omega\|_2$ loses information on the
+distribution of the Fourier mass. Instead, the multiplier representing
+each block of $L$ has an $L^2$ bound in terms of $H$. The ratio between
+Lebesgue measure and the distribution of the chord vector supplies an
+extra power of the length on short chords.
+
+\begin{proposition}\label{prop:layer}
+Fix $\rho$ as in \eqref{eq:rho}, take $j_0=d+1$ and $N=j_0+2$.
+Then
+\begin{align}
+ \|L\|_{\op}&\lesssim M^{-1}X^{1-\theta},\qquad
+ X^2\lesssim r^{1/\theta},\label{eq:global}\\
+ \int_D^{2D} s^3\dd\nu(s)&\lesssim
+ M^{-1}r^{1/\theta}D^{(d-2)/\rho'}\qquad(0<D\le1/2).
+ \label{eq:layer}
+\end{align}
+\end{proposition}
+\begin{proof}
+Let $s=|p-q|$ and $\widetilde s=|p+q|=\sqrt{4-s^2}$. Use a smooth
+dyadic partition near $s=0$, a second one near $\widetilde s=0$,
+and a smooth middle piece. For example, cut off at $1/4$ and $1/2$
+in each distance and telescope the rescaled cutoffs. Denote the
+kernel after multiplication by a single cutoff by $L_D$, where the
+small distance is comparable to $D$. We also allow a smooth bump in
+$s/D$ equal to one on $[1,2]$, between zero and one, and supported
+in $(3/4,5/2)$ when $D\le1/2$.
+
+For each small-distance piece take nearest-center cells from a maximal
+separated net of mesh a small fixed multiple of $D$. Keep every
+\emph{whole} cell pair meeting the support of the cutoff. There are
+boundedly many partners per cell by sphere packing. In the second
+family reflect the second center for the cap estimate. Thus the cap
+radius can be made as small a multiple of center separation as needed
+in \eqref{eq:candy}, with scale comparable to $D$. On the middle
+piece finitely many fixed caps suffice, choosing the shorter center
+distance after possible reflection, at most $\sqrt2$. The full
+multiplier always uses the original difference $p-q$.
+
+Write $\chi_D(z)$ for the radial cutoff, with argument $|z|$ or
+$\sqrt{4-|z|^2}$ as appropriate, and set
+\[
+ m_D(z)=\chi_D(z)\frac{|z|^2}{2}(1-|z|^2/4)^N,\qquad
+ g_D=\ind_\Omega *\mathcal F^{-1}m_D .
+\]
+The symbol is extended by zero outside the ball of radius two.
+On each retained pair the kernel is $\widehat g_D(p-q)/V$. Pairing
+an input $f$ on one cell against $h$ on the other gives
+$V^{-1}\int g_D Ef\,\overline{Eh}$. This identity follows by Fubini
+since $g_D\in L^1$. In particular no sharp cut through the cell pair
+is made. H\"older and \eqref{eq:candy} bound this block. Summing by
+Cauchy--Schwarz over the pairs costs at most the geometric mean of
+the two maximal degrees. Accordingly
+\begin{equation}\label{eq:block}
+ \|L_D\|_{\op}\lesssim M^{-1}D^{\kappa_d(\rho)}
+                                  \|g_D\|_{\rho'} .
+\end{equation}
+
+By \eqref{eq:chord} the ratio of Lebesgue density to chord-vector
+density is a dimensional constant times $s(1-s^2/4)^{-(d-3)/2}$.
+Plancherel applied to $\widehat g_D=V F m_D$ therefore gives
+\[
+ \|g_D\|_2\lesssim
+ \begin{cases}
+ D^{1/2}X & (s\asymp D,\ \widetilde s\gtrsim1),\\
+ D^{-(d-3)/2}X & (\widetilde s\asymp D,\ s\gtrsim1).
+ \end{cases}
+\]
+In the first case $D^{-2}m_D(Dz)$ has bounded derivatives through
+order $j_0$ on a fixed compact support. Thus
+$\|g_D\|_\infty\le\|\mathcal F^{-1}m_D\|_1\lesssim D^2$ by scaling
+and integration by parts. In the second case $4-|z|^2\asymp D^2$.
+Derivatives through order $j_0$ of the cut symbol cost at most
+$C D^{2N-2j_0}$ on bounded support, so
+$\|g_D\|_\infty\lesssim D^{2N-2j_0}$. No derivative falls on $F$.
+
+Interpolate with weights $1-\theta$ on $L^2$ and $\theta$ on
+$L^\infty$. After removing $M^{-1}X^{1-\theta}$ in \eqref{eq:block},
+the resulting powers of $D$ are respectively
+\begin{align*}
+ \kappa_d(\rho)+2\theta+(1-\theta)/2 &=(d-2)/\rho',\\
+ \kappa_d(\rho)+(2N-2j_0)\theta-(d-3)(1-\theta)/2 &=2\theta .
+\end{align*}
+Both are positive. The middle estimate has $D$ of order one.
+The norm series for the partition thus converges absolutely, and
+dominated convergence in Hilbert--Schmidt norm identifies the sum
+with $L$. This gives the first estimate in \eqref{eq:global}. Since
+$H>0$, \eqref{eq:trace} gives
+\[
+ H\le\|L\|_1\|L\|_{\op}\lesssim
+                 M^{-2}\sqrt r\,X^{2-\theta},
+ \qquad X^{2\theta}\lesssim r .
+\]
+
+For the additional nonnegative bump equal to one on $[D,2D]$, retain
+the factor $D^{(d-2)/\rho'}$ in the same pairing. Formula
+\eqref{eq:H} and the lower bound on the weight for $s\le1$ give
+\[
+ \frac1M\int_D^{2D}s^3\dd\nu(s)
+ \lesssim\tr(L^*L_D)\le\|L\|_1\|L_D\|_{\op}
+ \lesssim M^{-2}\sqrt r\,X^{2-\theta}D^{(d-2)/\rho'} .
+\]
+Now $\sqrt r\,X^{2-\theta}\lesssim r^{1/\theta}$. This proves
+\eqref{eq:layer} with the trace norm of the original weighted
+operator, irrespective of the sign or rank of the localized operator.
+\end{proof}
+
+\subsection{Choice of exponents}\label{sec:choice}
+
+Write $a=1/\theta$, so $\rho=2a/(a+1)$, $\rho'=2a/(a-1)$ and the strict lower
+bound on $\rho$ in \eqref{eq:rho} is equivalent to
+\begin{equation}\label{eq:admit}
+                         a>\frac{d+2}{d-2}.
+\end{equation}
+By Lemmas~\ref{lem:mass} and~\ref{lem:chord} and
+Proposition~\ref{prop:layer},
+\begin{equation}\label{eq:power}
+ \nu([0,1])\gtrsim1,\qquad
+ \nu'(s)\lesssim M^{-1}r^{1+a}s^{d-5}\quad (0<s\le1).
+\end{equation}
+It suffices to treat large $M$. In dimensions three and four remove
+$[0,u]$ with $u=c_*M^{-1/d}$, where the fixed $c_*>0$ is small.
+Since $|F|\le1$, the removed mass is at most $Mu^d$, less than half
+the guaranteed mass.
+
+For $d=3$ choose $\rho=17/10$, so $a=17/3$. Integration from $u$
+to one gives $M^{2/3}\lesssim r^{1+a}$, hence $r\gtrsim M^{1/10}$.
+For $d=4$ take $a=3+8\varepsilon$. Then
+$M\lesssim r^{4+8\varepsilon}\log(2+M)$. The strict margin
+\[
+ 1-(4+8\varepsilon)(1/4-\varepsilon)
+       =2\varepsilon+8\varepsilon^2>0
+\]
+absorbs the logarithm, giving $r\gtrsim_\varepsilon M^{1/4-\varepsilon}$.
+
+For $d\ge5$ it matters that we can test individual layers. Indeed
+\eqref{eq:H} and \eqref{eq:global} alone give
+$\int_0^1 s^3\dd\nu(s)\lesssim r^a/M$. Splitting at $u\le1$ and
+using \eqref{eq:power} below $u$ would give
+$M\lesssim r^a(ru^{d-4}+u^{-3})$. Balancing at $u=r^{-1/(d-1)}$
+costs $3/(d-1)$ in the exponent of $r$ in addition to $a$.
+By \eqref{eq:admit} this would give only powers strictly below
+the one in \eqref{eq:exps}.
+
+Instead $(d-2)/\rho'>2(d-2)/(d+2)>1/2$. Divide \eqref{eq:layer}
+by $D^3$ to bound the mass on $[D,2D]\subset[0,1]$ by
+$C M^{-1} r^a D^{-5/2}$. Summing a geometric series from the top
+down to a scale comparable to $u$ and using \eqref{eq:power} below
+$u$ gives
+\[
+ M\lesssim r^a\big(r u^{d-4}+u^{-5/2}\big)\qquad(0<u\le1).
+\]
+For $u=r^{-2/(2d-3)}$ the two terms agree. Take
+\begin{equation}\label{eq:gains}
+ a=\frac{d+2}{d-2}+\frac{d-4}{(d-1)(2d-3)} .
+\end{equation}
+This obeys \eqref{eq:admit} strictly and yields
+\[
+ M\lesssim r^{a+5/(2d-3)}
+         =r^{(d+2)/(d-2)+3/(d-1)} .
+\]
+In particular every claimed power follows from a fixed nonendpoint
+estimate. This proves $n-m\gtrsim M^\gamma$ for $d\ge3$ by
+\eqref{eq:r}. We handle the rounding in Section~\ref{sec:end}.
+
+\section{The planar comparison and the cluster decomposition}\label{sec:plane}
+
+From now on $d=2$. All unqualified $L^2$ norms on $\Omega$ use
+Lebesgue measure. Write $\ell=n-m+b$, which is at least one under
+\eqref{eq:budget}. It suffices to consider finite $b$. We seek
+$\ell\gtrsim M^{\beta/2}$ with $\beta=10^{-9}$. We will use a
+comparison which keeps track of the entire Dirichlet resolvent.
+A pole can approach the comparison energy arbitrarily closely as
+the set varies. The next section controls the number of such poles
+without any separation hypothesis.
+
+\subsection{Eliminating the Dirichlet vector fields}
+
+Let $G_0,G_1$ be the closed gradients with domains $H^1_0$ and
+$H^1$, respectively. The associated operators are $G_0^*G_0=\D$ and $G_1^*G_1=\N$.
+Integration against compactly supported test functions gives
+$\ran G_0\perp\ran JG_1$. To see that $b=0$ when each component is
+simply connected, take a real field $Y$ orthogonal to both ranges.
+Its divergence and curl vanish in distributions, so its components
+are harmonic and smooth in the interior. On each component choose a
+potential $u$ for $J^{\mathsf T}Y$. Truncating this componentwise potential at heights $\pm A$
+gives $u_A$, which belongs to $H^1(\Omega)$, since it is bounded, is locally Sobolev and
+has gradient dominated by $|Y|$. These assertions hold also for
+infinitely many components, by locality and finite volume. Dominated
+convergence gives $J\nabla u_A\to Y$ in $L^2$. Orthogonality implies
+$Y=0$. The same reasoning applies to real and imaginary parts.
+
+Under \eqref{eq:budget}, both gradient ranges are closed. For $G_1$
+this follows because the spectral projection of $\N$ through one
+has finite rank, giving a positive gap off its kernel. For $G_0$ use
+Poincar\'e's inequality. On $\dom G_0^*\cap\dom(JG_1)^*$ define
+\[
+ Q[Y]=\|Y\|^2-\|G_0^*Y\|^2-\|(JG_1)^*Y\|^2 .
+\]
+We have $i_+(Q)\le m+n+b$. Indeed on either range the other adjoint
+vanishes, and on the residual space both adjoints vanish. Projection
+onto each summand thus preserves the common domain. For a closed
+operator $A=G_0$ or $JG_1$, polar decomposition identifies the form
+$\|A^*Y\|^2$ on its range with that of $A^*A$ off its kernel.
+The asserted bound follows by the spectral theorem. On
+$H^1_0(\Omega)^2$, the adjoints give minus the divergence and a signed
+curl. Integration by parts for compactly supported fields followed
+by density yields $Q[W]=\|W\|^2-\|\nabla W\|^2$ there.
+
+Take a real orthonormal Dirichlet eigenbasis $(\phi_i)$ and put
+$t_i=1-\lambda_i$. Thus $t_i>0$ exactly for $i\le m$.
+\begin{lemma}\label{lem:C}
+The form on $L^2(\Omega)$ given by
+\begin{equation}\label{eq:C}
+ C[f]=\sum_{i\ge1}(t_i^{-1}-1)|\ip{f}{\phi_i}|^2
+       -\sum_{i\ge1}\sum_{j=1}^2 t_i^{-1}|\ip{f}{\partial_j\phi_i}|^2
+\end{equation}
+satisfies $i_+(C)\le\ell$.
+\end{lemma}
+\begin{proof}
+For $Y=G_0(1-\D)^{-1}f$ we have $(JG_1)^*Y=0$ and
+$G_0^*Y=\D(1-\D)^{-1}f$. Thus $Q[Y]$ equals the first sum and
+$Q(Y,W)=\ip{f}{-\diver W}$ for $W\in H^1_0(\Omega)^2$. Subtract
+from $Y$ the field
+\[
+ \sum_{i\ge1}\sum_{j=1}^2
+       t_i^{-1} Q(Y,\phi_i e_j)\,\phi_i e_j .
+\]
+It converges in $H^1_0(\Omega)^2$ by
+$\sum_i|\ip{f}{\partial_j\phi_i}|^2/\lambda_i\le\|f\|^2$,
+which follows by testing $f e_j$ against the orthonormal gradients
+$\nabla\phi_i/\sqrt{\lambda_i}$. Here $1$ is outside the spectrum
+and $(1+\lambda_i)\lambda_i/t_i^2$ is bounded for each fixed set.
+The corrected field is $Q$-orthogonal to all Dirichlet vector fields
+and its value is \eqref{eq:C}. This construction injects a positive
+space of $C$ into one for $Q$, to which we can add the $2m$ low
+Dirichlet coordinate fields. Thus $2m+i_+(C)\le m+n+b$.
+\end{proof}
+
+\subsection{Local coordinates on short clusters}
+
+Work with $M$ sufficiently large. Tile the plane by unit squares.
+A square $Q'$ is active if $|Q'\cap\Omega|\ge a_0$ for a small
+absolute $a_0>0$. There are $O(M)$ active squares. Join their centers
+when the distance is at most $20L_0$, where
+$L_0=A_0\log(2+M)$ and $A_0$ is sufficiently large. The connected
+components of this graph are the clusters. A cluster is long if its
+centers have diameter greater than $M^{1-\beta}$. First suppose
+that all clusters are short.
+
+Let $P_h=\ind_{[1-h,1+h]}(\D)$ denote the two-sided spectral
+projection, $0<h\le1/4$. Denote by $\mathcal U$ the union
+of the active squares.
+
+\begin{lemma}\label{lem:far}
+If $f\in\ran P_h$ is extended by zero, then
+\begin{align}
+ \left(\int_{\dist(x,\mathcal U)>L_0}(|f|^2+|\nabla f|^2)\dd x\right)^{1/2}
+ &\lesssim(h+M^{-50})\|f\|,\label{eq:far}\\
+ \|P_h\partial_j P_h\|_{\op}
+ &\lesssim M^{1-\beta}(h+M^{-50}),\qquad j=1,2.
+ \label{eq:comm}
+\end{align}
+\end{lemma}
+\begin{proof}
+On an inactive square, H\"older and $H^1(Q')\hookrightarrow L^4(Q')$
+give $\|u\|_{L^2(Q')}^2\le C\sqrt{a_0}\|u\|_{H^1(Q')}^2$ for
+zero extensions from $H^1_0(\Omega)$. In particular some square
+must be active, by testing a low eigenfunction. For $s\ge0$ take a
+Lipschitz cutoff $\chi$ equal to zero up to distance $s$ from $\mathcal U$
+and one beyond $s+1$, with $|\nabla\chi|\le2$. Test against
+$\chi^2 f$ to obtain
+\[
+ \|\nabla(\chi f)\|^2=\|\chi f\|^2+
+  \operatorname{Re}\ip{(\D-1)f}{\chi^2 f}+\|f\nabla\chi\|^2.
+\]
+By decreasing $a_0$ we can make the left side dominate any prescribed
+fixed multiple of $\|\chi f\|^2$. Since $\|(\D-1)f\|\le h\|f\|$,
+absorption and Young's inequality give, for
+$A(s)=\int_{\dist(x,\mathcal U)>s}|f|^2\dd x$,
+\[
+ A(s+1)\le \tfrac12 A(s)+C h^2\|f\|^2 .
+\]
+Iterate and apply the same identity once more to bound the gradient.
+For example $A_0=256$ suffices, since the squared remainder
+is $O(2^{-L_0})=O(M^{-100})$. This proves \eqref{eq:far}.
+
+Choose one center $z$ from each cluster. Near that cluster use
+$y=x-z$, where the near region consists of points within $2L_0$
+of its centers. Multiply by a smooth cutoff equal to one there and
+zero beyond $3L_0$ from the centers. Such cutoffs are obtained by
+smoothing the indicator of the $5L_0/2$-neighborhood at unit scale.
+They have disjoint supports and bounded derivatives of every fixed
+order. Let $Y$ be the sum of the resulting coordinate fields. Then
+$\|Y\|_{C^3}\lesssim M^{1-\beta}$. Outside the near regions
+\eqref{eq:far} applies. For $f,g\in\ran P_h$,
+\[
+ \ip{\D f}{Y_j g}-\ip{Y_j f}{\D g}
+   =\int_\Omega(\overline g\nabla f-f\nabla\overline g)
+                   \cdot\nabla Y_j\dd x .
+\]
+On the left one may replace $\D$ by $\D-1$. Replacing $\nabla Y_j$
+on the right by $e_j$ costs at most
+$C M^{1-\beta}(h+M^{-50})^2\|f\|\|g\|$ by \eqref{eq:far}, and
+the resulting integral equals $2\ip{\partial_j f}{g}$. This gives
+\eqref{eq:comm}.
+\end{proof}
+
+\section{Short clusters and the Dirichlet poles}\label{sec:short}
+
+Write $E_h=\operatorname{span}\{\phi_i:0<t_i\le h\}$,
+$q(h)=\dim E_h$. In \eqref{eq:C} a low mode close to one carries
+a large positive coefficient and also two large negative derivative
+terms. Simply discarding both derivative directions for each mode
+could exhaust the test space. We first show that most of these
+directions can be eliminated by a small correction outside the
+spectral window.
+
+\subsection{Small singular values of the divergence}
+
+\begin{lemma}\label{lem:div}
+Suppose all clusters are short and $0<h\le M^{-20}$. The subspace
+of right singular vectors of $\diver:E_h^2\to L^2(\Omega)$ with
+singular value at most $\sigma_0=M^{-10}$, including the kernel,
+has dimension at most $q(h)/2$.
+\end{lemma}
+\begin{proof}
+Suppose its dimension is larger. Work over the complex numbers and
+put $\partial_\pm=\partial_1\pm i\partial_2$. For a field
+$U=(U_1,U_2)$ in this subspace put $u=U_1+iU_2$, $v=U_1-iU_2$.
+Then
+\[
+ \|\partial_-u+\partial_+v\|\le2\sigma_0\|U\|,\qquad
+ \|u\|^2+\|v\|^2=2\|U\|^2 .
+\]
+On $H^1_0$ we have $\|\partial_\pm u\|=\|\nabla u\|$ by zero
+extension and Plancherel. On $E_h$ this lies between
+$\sqrt{1-h}\|u\|$ and $\|u\|$. Hence both $\|u\|$ and $\|v\|$ are
+bounded below by a fixed multiple of $\|U\|$, since the larger is at
+least $\|U\|$. The two images in $E_h$ intersect nontrivially.
+Choose a unit vector $f$ in their intersection. There are $v,u'\in E_h$
+of bounded norm such that
+\begin{equation}\label{eq:first}
+ \partial_-f+\partial_+v=O_{L^2}(\sigma_0),\qquad
+ \partial_+f+\partial_-u'=O_{L^2}(\sigma_0).
+\end{equation}
+
+Define a symmetric matrix field $S$ by
+\[
+ \tr S=-f,\qquad S_{11}-S_{22}-2iS_{12}=v,\qquad
+ S_{11}-S_{22}+2iS_{12}=u'.
+\]
+Its entries lie in $E_h$ and are bounded in $H^1$. We claim
+\begin{align}
+ \|\partial_i\partial_j f-S_{ij}\|_{H^{-1}(\Omega)}
+       &\lesssim \sigma_0+h,\label{eq:weak}\\
+ \|\partial_1 S_{l2}-\partial_2 S_{l1}\|_2
+       &\lesssim \sigma_0.\label{eq:curl}
+\end{align}
+Here $H^{-1}$ is dual to $H^1_0$ with the full Sobolev norm.
+Apply $\partial_-$ and $\partial_+$ respectively in \eqref{eq:first}
+and use $-\Delta v=v+O_{L^2}(h)$ and the corresponding identity for
+$u'$. Together with $\Delta f=-f+O_{L^2}(h)$ this gives
+\eqref{eq:weak}. For \eqref{eq:curl}, write $c_l=\partial_1S_{l2}
+-\partial_2 S_{l1}$. Direct substitution into the two left sides of
+\eqref{eq:first} gives $-2c_2-2ic_1$ and $-2c_2+2ic_1$.
+Taking the larger real or imaginary part of $f$ in $L^2$, taking
+the same part of $S$, and renormalizing, we may use real $f,S$ with
+$\|f\|=1$, $\tr S=-f$ and \eqref{eq:weak}--\eqref{eq:curl}.
+
+\medskip
+\noindent\emph{A weak Rellich identity.}
+The obstruction to such a matrix $S$ is that all its entries have
+zero boundary values in the $H^1_0$ sense. We exploit this without
+taking a trace of $\nabla f$. Write
+\[
+ g=\nabla f,\qquad w=Jg,\qquad S_l=(S_{l1},S_{l2})^{\mathsf T},
+       \qquad b_j=JS_j,\qquad e=\sigma_0+h.
+\]
+In particular $\diver w=0$ and $\|\diver b_j\|\lesssim\sigma_0$.
+For smooth bounded coefficients $\psi$ with bounded derivatives we
+first prove
+\begin{equation}\label{eq:test1}
+ \int g_l w\cdot\nabla\psi
+       =-\int\psi\, w\cdot S_l+O(e\|\psi\|_{C^2}).
+\end{equation}
+All integrals here are over $\Omega$. Since
+$\diver(J^{\mathsf T}\nabla\psi)=0$, the left side is
+$-\ip{\nabla g_l}{fJ^{\mathsf T}\nabla\psi}$ in duality.
+By \eqref{eq:weak} its main term is $-\int f JS_l\cdot\nabla\psi$.
+Integration by parts gives $\int\psi\,g\cdot JS_l$ and an error
+bounded by $\|\psi\|_\infty\|f\|\|\diver(JS_l)\|$, proving
+\eqref{eq:test1}.
+
+Let $\partial_j^\flat$ denote algebraic differentiation using the
+product rule with $\partial_j^\flat g=S_j$ and
+$\partial_j^\flat w=b_j$, differentiating smooth coefficients as
+usual. This notation defines $L^1$ expressions without invoking
+a product rule for distributional derivatives of $g$. We
+claim
+\begin{equation}\label{eq:test2}
+ \int\partial_j^\flat(g_l w\cdot\nabla\psi)
+                         =O(e\|\psi\|_{C^3}).
+\end{equation}
+The first term on expansion is $\int S_{lj}w\cdot\nabla\psi$.
+Integrate against the divergence-free $w$ and use \eqref{eq:curl}
+to replace $\nabla S_{lj}$ by $\partial_j S_l$. The second term
+$\int g_l b_j\cdot\nabla\psi$ uses the test $\psi b_j\in H^1_0$
+in \eqref{eq:weak}, and the third uses \eqref{eq:test1} with
+$\partial_j\psi$. Up to the indicated error the sum is
+\[
+ -\int\big(\psi\,w\cdot\partial_j S_l+
+           \psi\, b_j\cdot S_l+(\partial_j\psi) w\cdot S_l\big)
+       =\ip{\partial_j w-b_j}{\psi S_l}.
+\]
+This is bounded as required by \eqref{eq:weak}, again with a test
+in $H^1_0$. This proves \eqref{eq:test2}.
+
+Use the local coordinates $y$ of Lemma~\ref{lem:far}. For each
+polynomial below multiply by the cluster cutoff and sum over the
+clusters. The resulting $C^3$ norms are $O(M^2)$. Off the near
+regions all quadratic integrals in $g,S,f$ so obtained are
+$O(M^2(h+M^{-50})^2)$ by \eqref{eq:far}. Thus both the cutoff
+errors and the errors $O(M^2e)$ tend to zero. For the remaining
+formulas of this proof we integrate only over the near regions.
+
+Take $\psi=y_j(J^{\mathsf T}y)_l$ in \eqref{eq:test2}. Summing over
+$l$ inside the derivative gives $w_j(w\cdot y)+y_j|g|^2$.
+Write $B_1=w(w\cdot y)$, $B_2=y|g|^2$. Summing over $j$ gives
+$\int\diver^\flat(B_1+B_2)=o(1)$. Also
+$\int\diver^\flat B_1=o(1)$ by \eqref{eq:test1} with
+$\psi=(J^{\mathsf T}y)_l$ summed over $l$, since
+$\diver^\flat w=0$. Now $B_2-B_1=g(g\cdot y)$, and expansion gives
+\begin{align*}
+ \tfrac12\int\diver^\flat B_2
+    &=\int (|g|^2+g\cdot Sy)=o(1),\\
+ \int\diver^\flat(B_2-B_1)
+    &=\int (|g|^2+g\cdot Sy-fg\cdot y)=o(1).
+\end{align*}
+Subtracting gives $\int f g\cdot y=o(1)$. But $f^2\in W^{1,1}_0$
+by approximation in $H^1_0$. Integrating by parts on all of $\Omega$
+with the cutoff coordinates $Y$ gives
+\[
+ \int f g\cdot y=-\tfrac12\int_\Omega f^2\diver Y+o(1)
+                =-\int_\Omega f^2+o(1)=-1+o(1).
+\] The contradiction proves the lemma.
+\end{proof}
+
+\subsection{Counting eigenvalues close to one}
+
+\begin{lemma}\label{lem:count}
+Suppose all clusters are short. Put $h_* = M^{-1+\beta/2}$.
+Then $q(h_*)\lesssim_\beta\ell$.
+\end{lemma}
+\begin{proof}
+We first claim
+\begin{equation}\label{eq:smallrecur}
+ q(h/10)\le \ell+\tfrac12 q(h)\qquad (0<h\le M^{-20}).
+\end{equation}
+Let $Z$ be the span in $E_h^2$ of the right singular vectors with
+singular value above $\sigma_0$. The commutator estimate
+\eqref{eq:comm} gives
+\[
+ \|P_h\diver|_{E_h^2}\|_{\op}
+      \lesssim M(h+M^{-50})=o(\sigma_0).
+\]
+It follows that $A=(1-P_h)\diver|_Z$ is bounded below by
+$\sigma_0/2$. Given $f\in E_{h/10}$, choose $y\perp\ran P_h$ such
+that $F_0=f+y$ is orthogonal to $\diver Z$. Indeed, with
+$B=P_h\diver|_Z$ take $y=-A(A^*A)^{-1}B^*f$, interpreted as zero
+if $Z=0$. Thus $\|y\|\le 2\|B\|_{\op}\|f\|/\sigma_0=o(1)\|f\|$.
+By Lemma~\ref{lem:div}, at most $q(h)/2$ more linear conditions on
+$f$ make $F_0$ orthogonal to $\diver(E_h^2)$.
+
+Now in \eqref{eq:C} the terms involving $\partial_j\phi_i$ with
+$0<t_i\le h$ vanish. For $t_i>h$ their total cost is at most
+$2\|F_0\|^2/h$ by Bessel's inequality for normalized gradients
+as in Lemma~\ref{lem:C}, since $\lambda_i<1$.
+Those with $t_i<0$ have favorable sign. The two-sided projection in
+the correction is important for the first sum, since $y$ avoids the
+poles on \emph{both} sides. Consequently, for $f\ne0$,
+\[
+ C[F_0]\ge(10/h-1)\|f\|^2-(1/h+1)\|y\|^2
+                          -(2/h)\|F_0\|^2>0.
+\]
+The correction is linear and injective as a map $f\mapsto F_0$.
+Lemma~\ref{lem:C} proves \eqref{eq:smallrecur}. Iterate from
+$M^{-20}$ for $j=\lfloor 5\log_{10}M\rfloor$ steps. Since
+$M^{-20}10^{-j}\ge M^{-25}$ and $2^{-j}m\lesssim1$, this yields
+$q(M^{-25})\le2\ell+O(1)\lesssim\ell$.
+
+For $M^{-25}\le a\le h_*$ we next prove
+\begin{equation}\label{eq:largerecur}
+                q(a)\le\ell+2q(aM^{-\beta/2}).
+\end{equation}
+Work on $E_a$ and impose orthogonality to both derivatives of every
+$\phi_i$ with $0<t_i\le aM^{-\beta/2}$. For a unit vector $f$ in
+the resulting subspace, the first sum in \eqref{eq:C} is at least
+$1/a-1$. Terms with $t_i>10a$ cost at most $2/(10a)$. For the
+intervening range $aM^{-\beta/2}<t_i\le10a$, use the adjoint of
+the compression in \eqref{eq:comm} with $h=10a$. The cost is at most
+\[
+ \frac{C M^{\beta/2}}{a}
+       \big[M^{1-\beta}(10a+M^{-50})\big]^2
+ \lesssim a^{-1}M^{-\beta/2},
+\]
+because $a\le M^{-1+\beta/2}$. Again the remaining derivative terms
+are nonnegative in $C$. Positivity proves \eqref{eq:largerecur}.
+At most $\lceil48/\beta+1\rceil$ iterations starting at $h_*$
+reach a width at most $M^{-25}$. After $j$ steps the cost is bounded by $(2^j-1)\ell+
+2^j q(M^{-25})$ when the width first drops to $M^{-25}$ or below.
+The upper bound on $j$ depends only on $\beta$, completing the proof.
+\end{proof}
+
+\subsection{Averaging the spectral cutoff}
+
+The count just proved controls the cost of deleting the closest
+poles. A sharp cutoff in the coordinate sum rule can nevertheless
+separate two arbitrarily close eigenvalues. We average the cutoff
+to cancel exactly the denominator that causes this difficulty.
+
+\begin{proposition}\label{prop:short}
+If all clusters are short, then $n-m+b\gtrsim M^{\beta/2}$.
+\end{proposition}
+\begin{proof}
+Put $W_{ij}=\sum_{v=1}^2|\ip{\partial_v\phi_i}{\phi_j}|^2$.
+Integration by parts and Parseval give $W_{ij}=W_{ji}$ and
+$\sum_j W_{ij}=\lambda_i$. For every finite initial segment $I$
+containing complete eigenspaces,
+\begin{equation}\label{eq:sumrule}
+ \sum_{i\in I,\,j\notin I}\frac{W_{ij}}{\lambda_j-\lambda_i}
+                         =\frac{|I|}{2}.
+\end{equation}
+Indeed, multiplication by $x_v$ and $x_v^2$ preserves $H^1_0$
+on each bounded set. The weak eigenfunction equations give
+\begin{align*}
+ 2\ip{\partial_v\phi_i}{\phi_j}
+   &=(\lambda_i-\lambda_j)\ip{x_v\phi_i}{\phi_j},\\
+ \sum_j(\lambda_j-\lambda_i)|\ip{x_v\phi_i}{\phi_j}|^2
+   &=\|\nabla(x_v\phi_i)\|^2-\lambda_i\|x_v\phi_i\|^2=1 .
+\end{align*}
+For the last equality test with $x_v^2\phi_i$. The sums are
+absolutely convergent by the form domain property. Equal eigenvalues
+contribute zero before division. The internal pairs cancel by
+symmetry, leaving $1/4$ per coordinate per mode.
+
+Choose $z$ uniformly on $[h_*/2,h_*]$ and put $I=\{i:t_i>z\}$.
+On $\operatorname{span}\{\phi_i:i\in I\}$ keep only the indices
+$i\in I$ in both sums in \eqref{eq:C}, obtaining $B_z$. Its largest
+eigenvalue is at most $2/h_*$ when the space is nonzero. Its trace is
+\[
+ \tr B_z=\sum_{i\in I}\frac{\lambda_i-\sum_{j\in I}W_{ij}}{t_i}
+         =\sum_{i\in I,\,j\notin I}\frac{W_{ij}}{t_i}.
+\]
+For $t_j<0$ these summands dominate the corresponding summands in
+\eqref{eq:sumrule}. We may drop the others if we subtract their
+contribution to \eqref{eq:sumrule}. For a pair with $t_i>t_j>0$
+the probability of $t_i>z\ge t_j$ is at most
+$2(\lambda_j-\lambda_i)/h_*$. An outside index with $t_j>0$ must
+have $t_j\le h_*$, and its column sum is at most one. Thus some $z$
+satisfies
+\[
+ \tr B_z\ge\frac{m-q(h_*)}{2}-\frac{2q(h_*)}{h_*}.
+\]
+Restoring the omitted derivative terms with $0<t_i\le z$ costs at
+most $2q(h_*)$ in positive index. Those with $t_i<0$ can only help.
+It follows that
+\[
+ \ell+2q(h_*)\ge i_+(B_z)\ge (h_*/2)\tr B_z.
+\]
+Lemma~\ref{lem:count} now gives $\ell\gtrsim h_*m\gtrsim M^{\beta/2}$,
+as claimed.
+\end{proof}
+
+\section{Waves on sparse planar sets}\label{sec:sparse}
+
+A long cluster contains many active squares whose projections onto
+one axis are separated. A union $X$ of unit balls at their centers
+then has at most linear area growth. We will pair its Fourier
+transform with the circle operator. The estimate needed for this
+pairing concerns the product of two waves on $X$.
+
+A global bilinear estimate of the form \eqref{eq:candy} with
+$\rho<2$ is unavailable on the circle. For example, take normalized
+indicators of two arcs of length $u$ with transverse centers.
+On a disk of radius $c/u$ each wave has modulus at least a constant
+times $\sqrt u$, by removing the center phase and taking $c$ small.
+The product has $L^\rho$ norm at least a constant times
+$u^{1-2/\rho}$. Instead we use the area growth of $X$ twice, first
+to count wave packets and then to control waves concentrated in a
+few angular intervals.
+
+Use the following fixed parameters throughout this section and the next,
+\begin{equation}\label{eq:param}
+ \alpha=2\cdot10^{-4},\quad \delta=2\cdot10^{-6},\quad
+ c_0=10^{-7},\quad b_0=10^{-8},\quad\beta=10^{-9},
+ \qquad U=M^{b_0}.
+\end{equation}
+We take $M$ sufficiently large. The separation scale $U^{-1}$ will
+be a lower cutoff on chord lengths in the final test operator.
+
+\begin{proposition}\label{prop:product}
+Suppose a measurable set $X\subset\R^2$ satisfies
+\begin{equation}\label{eq:linear}
+ |X|\lesssim M,\qquad \operatorname{diam}X\lesssim M\log(2+M),
+ \qquad |X\cap B(x,u)|\lesssim u\quad (u\ge1).
+\end{equation}
+Let $f,g$ on the unit circle be supported on small arcs with
+$|p\wedge q|\gtrsim U^{-1}$ for all directions $p,q$ in their
+respective supports. Then
+\begin{equation}\label{eq:product}
+ \int_X|Ef\,Eg|\lesssim M^{1/2-c_0}\|f\|_2\|g\|_2.
+\end{equation}
+The constant may depend on the constants in the hypotheses.
+\end{proposition}
+
+We normalize both data to have norm one. For an arc $I$ let $E_I$
+denote extension of data restricted to $I$. For every measurable
+$S\subset X$,
+\begin{equation}\label{eq:elementary}
+  \|E_I\|_{L^2(\sigma)\to L^2(S)}^2
+                  \lesssim (1+|S|)^{1/2}.
+\end{equation}
+Indeed the kernel of $E_I E_I^*$ is bounded by
+$C(1+|x-y|)^{-1/2}$, uniformly even for the full circle. In angular
+coordinates split the phase into a bounded number of intervals on
+which either its first derivative is monotone and bounded away from
+zero after division by $|x-y|$, or its second derivative is bounded
+away from zero. The first and second derivative tests give this bound.
+For each row, sum dyadically up to $1+|S|$ using \eqref{eq:linear}
+and use $|S|$ for the remaining distances. Schur's test proves
+\eqref{eq:elementary}. On the whole set, applying this to both waves
+just misses the saving in \eqref{eq:product}.
+
+\subsection{Many angular intervals at a point}
+
+Cover the supporting arc of $f$ by one fixed small graph patch and
+partition the patch into $K_0\asymp M^\alpha$ intervals of comparable
+length in the graph parameter. Write $A=\lceil M^{b_0}\rceil$ and
+let $\mathcal B f(x)$ be the $A$th largest value of $|E_I f(x)|$
+among these intervals. We use the elementary inequality
+\begin{equation}\label{eq:split}
+ |Ef|\le K_0\mathcal B f+
+             \sqrt A\left(\sum_I|E_I f|^2\right)^{1/2}.
+\end{equation}
+It follows by separating the largest $A-1$ summands. We will bound
+the two terms by different methods.
+
+\begin{lemma}\label{lem:broad}
+For $R=M^{101/100}$ one has
+\begin{equation}\label{eq:broad}
+            \int_X(\mathcal B f)^2\lesssim R^{42/100}.
+\end{equation}
+\end{lemma}
+
+We adapt the first method of S.~Wu~\cite[\S2.3]{Wu}. We give the
+argument for the present scale and set. The two results we invoke
+are refined Strichartz on a union of squares and the two-ends
+Furstenberg estimate for a set of lines. The former gains when
+only a small fraction of a family of wave packets meets each
+square. To measure this fraction, we turn physical squares into
+lines and packets into points in the parameter plane of lines.
+The order statistic in \eqref{eq:split} ensures that each of the
+resulting lines is used at many separated slopes.
+
+\begin{proof}
+Translate $X$ so that it lies in $B_{R/10}$, which is possible
+by the diameter assumption. Translation only modulates the data,
+preserving all the summands in modulus at corresponding points.
+Rotate the patch, absorb its bounded smooth density into the data
+and remove a constant phase in the frequency variable by modulation
+in physical space. A reflection and a fixed dilation put the extension
+in the convention
+\[
+ \mathcal E h(x,y)=\int e^{2\pi i(x\xi+y\varphi(\xi))}h(\xi)\dd\xi,
+ \qquad \varphi(\xi)=1-\sqrt{1-\xi^2}
+\]
+on a small interval about zero. Extend the phase smoothly to $[-1,1]$
+with $\varphi''\asymp1$, for instance by extending its second derivative
+first. We denote the transformed physical set by $Z$. It is contained
+in $B_{R/2}$ and satisfies the same ball bounds up to constants.
+Write $h_I$ for the data on each original interval. We have
+$\sum_I\|h_I\|_2^2\lesssim1$.
+
+\medskip
+\noindent\emph{Wave packets.}
+Put $s=\sqrt R$, $\Delta=s^{-1}$. We use the decomposition preceding
+Guth, Iosevich, Ou and Wang~\cite[Theorem~4.4]{GIOW}. In that theorem
+we take loss $R^{1/2000}$ and a sufficiently small fixed enlargement
+exponent $0<\zeta<10^{-4}$. Apply the decomposition separately to
+each $h_I$. Fine caps $\theta$ have length comparable to $\Delta$,
+with centers $\xi_\theta$ on a grid of spacing $\Delta$. The packet
+indexed by $(\theta,v)$ has a tube of width comparable to
+$w=sR^\zeta$ about
+\[
+             x=a_\theta y+v,\qquad a_\theta=-\varphi'(\xi_\theta),
+             \qquad v\in w\mathbb Z,
+\]
+of length comparable to $R$ in $B_R$. Only tubes meeting $B_R$
+need be retained. There are $O(R)$ packet positions in all, including
+the label $I$, since $\Delta\ll K_0^{-1}$ and only boundedly many
+$I$ meet a fine cap. At most a bounded number of tubes per fine
+cap meet any given square of side $s$.
+
+For clarity, the decomposition may be made with a smooth bounded
+overlap partition $\chi_\theta$ on the frequency line and a smooth
+partition $\psi_v$ at spacing $w$ on the dual line. Both partitions
+use translates and dilates of fixed smooth compactly supported functions. With a cutoff
+$\widetilde\chi_\theta$ equal to one on a $\Delta$-neighborhood of
+$\operatorname{supp}\chi_\theta$ and supported on a fixed enlargement,
+the packets can be taken as
+\[
+ h_{I,\theta,v}=\widetilde\chi_\theta\,
+       \mathcal F_1^{-1}\big(\psi_v\,\mathcal F_1(\chi_\theta h_I)\big).
+\]
+Here $\mathcal F_1$ has positive phase $2\pi i x\xi$. The packets
+sum to $h_I$ in $L^2$ before spatial truncation. Their squared norms sum to
+$O(1)$ over all labels by Plancherel. The last cap cutoff changes
+each uncut packet by $O_L(R^{-L})$ in $L^2$ for any $L$, since the
+convolution kernel in frequency has scale $w^{-1}$ and
+$w\Delta=R^\zeta$. Thus for any retained subcollection the squared
+norm of its sum is bounded by a constant times the sum of squared
+norms plus $O_L(R^{-L})$. Indeed for each $I,\theta$ the uncut
+packets have bounded overlap in the dual variable, and the final
+cap cutoffs have bounded overlap in frequency, also across $I$.
+
+Each packet of norm comparable to $\lambda$ has extension bounded
+by $C R^{-1/4}\lambda$ by Cauchy--Schwarz on its frequency support.
+Off its tube in $B_R$ the extension is rapidly decreasing. To see
+the summability of this error, insert a dual variable $v'$ on the
+support of $\psi_v$. After rescaling the fine cap to unit length
+the phase derivative has size at least
+$c\Delta|x-a_\theta y-v|$ when the last distance exceeds a sufficiently
+large multiple of $w$. Derivatives of order at least two are bounded
+since $R\Delta^2=1$. Repeated integration by parts gives arbitrary
+inverse powers of $1+\Delta|x-a_\theta y-v|$ there, with the dual
+integral costing at most $O(w^{1/2})$ by Cauchy--Schwarz. This
+also sums over omitted offsets. These estimates hold for $L^2$
+data by the same construction.
+
+We record the precise application of the refined Strichartz estimate.
+For one $I$ and a family of $W_I>0$ retained packets with norms in
+$[\lambda,2\lambda)$, $\lambda\ge R^{-100}$, let $h_{I,\lambda}$
+be their sum. If $Y_I$ is a union of $s$-squares in $B_R$ each
+meeting between $l$ and $2l$ tubes of that family, then
+\begin{equation}\label{eq:GIOW}
+ \|\mathcal E h_{I,\lambda}\|_{L^6(Y_I)}
+ \lesssim R^{1/2000}(l/W_I)^{1/3}\sqrt{W_I}\lambda .
+\end{equation}
+Indeed the graph has curvature comparable to one, the packet
+norms are comparable, and the preceding subcollection estimate
+bounds the input norm by $C\sqrt{W_I}\lambda$. These are the
+hypotheses and the exponent $1/2-1/6$ of the cited theorem in
+dimension two.
+
+\medskip
+\noindent\emph{Selection of squares.}
+Use a grid of $s$-squares $Q$ meeting $Z$. Group packets by dyadic
+norm $\lambda$ as above, discarding norms below $R^{-100}$ with
+total pointwise error $O(R^{-90})$. We may choose the dyadic scales
+starting at $R^{-100}$. Let $W=\sum_I W_I$ be the size of a class,
+so $W\lambda^2\lesssim1$. For each $Q$ let $\mathcal I(Q)$ consist
+of the intervals for which the number of tubes of this class
+meeting $Q$ belongs to $[l,2l)$, with $l\ge1$ dyadic. The dependence
+on $\lambda,l$ is understood. Keep $Q$ for this pair when
+\begin{equation}\label{eq:eligible}
+           \#\mathcal I(Q)\gtrsim A/(\log R)^2,
+\end{equation}
+with a suitably small fixed constant.
+
+At a point where the order statistic exceeds $R^{-10}$, each of
+at least $A$ intervals has some norm class contributing at least
+a constant times that statistic divided by $\log R$. Its tubes
+must meet the square by the rapid error bound. Pigeonhole first
+the norm class and then the count. This gives a pair satisfying
+\eqref{eq:eligible} for which the sum of the squared extensions
+over the retained intervals dominates the squared statistic divided
+by $C(\log R)^2$. Summing over all pairs gives a pointwise bound
+valid throughout the square. Group the retained squares
+further by $t\le |Z\cap Q|<2t$ with $t$ dyadic. Squares with area
+below $R^{-10}$ can be dropped before this argument since there are
+$O(R)$ squares and the original waves are bounded. The same is true
+of points below the order statistic threshold. In a remaining group
+$\mathcal Q$ put $q=\#\mathcal Q$. We have $t\lesssim s$ by linear
+growth. Up to a fixed power of $\log R$ from the $O((\log R)^3)$ groups and the
+pointwise loss, it suffices to bound
+\begin{equation}\label{eq:J}
+ \mathcal J=\sum_{Q\in\mathcal Q}\sum_{I\in\mathcal I(Q)}
+          \int_{Z\cap Q}|\mathcal E h_{I,\lambda}|^2 .
+\end{equation}
+
+\medskip
+\noindent\emph{Counting the packets by duality.}
+For each nonempty group we claim
+\begin{equation}\label{eq:incidence}
+              W\gtrsim R^{-3/4-2/1000} l^{3/2}qt .
+\end{equation}
+Scale the square centers by a fixed small constant times $R^{-1}$
+and write their new coordinates as $(x_Q,y_Q)$. A ball of radius
+$u\ge\Delta$ contains at most $C uR/t$ of them. Indeed their
+original squares, each carrying area at least $t$ of $Z$, lie
+in a ball of radius $O(uR)$.
+
+We can select $\gtrsim qt/s$ centers, separated by at least a
+fixed large multiple of $\Delta$, with at most $C u/\Delta$ in
+every ball of radius $u\in[\Delta,1]$. Here are the details since
+separation alone would give a quadratic bound. Give each center mass
+$c t/s\le1$. On a nested grid of squares of side $2^j\Delta$,
+$j\ge0$, the original mass per square is at most $C_1 2^j$ for
+an integer $C_1$, by the preceding bound and $R/s=\Delta^{-1}$.
+Starting with all centers, work upwards from the finest squares,
+truncating counts in each square to $C_1 2^j$ whenever necessary.
+After processing a square the retained count still dominates its
+original mass, by induction from the children. Stop at side at least
+two. All upper bounds persist and the final count dominates the total
+mass. Covering a ball by boundedly many comparable grid squares
+gives the ball bound. The scaled center grid has mesh comparable to
+$\Delta$, so a bounded coloring and retention of the largest color
+class yield the claimed separation.
+
+In the plane of slope and intercept $(a,b')$ attach to each selected
+center the line
+\[
+                     L_Q:\quad b'=x_Q-a y_Q .
+\]
+The line parameters $(-y_Q,x_Q)$ form a separated Katz--Tao
+$(\Delta,1)$-set, meaning precisely the preceding separation and
+linear count bound. For each $I\in\mathcal I(Q)$ choose $l$ tubes
+meeting $Q$ and on $L_Q$ place disks of radius $\Delta$ at their
+slopes $a_\theta$. Their union $Y_Q$ is the shading of $L_Q$, contained in its
+$\Delta$-neighborhood.
+The patch and scaling are small enough that the disks lie in the
+unit ball. Each interval of slopes of length $\Delta$ contains only
+boundedly many of the chosen slopes, with multiplicities. This uses
+$\varphi''\asymp1$, the fine grid, the bounded number of original
+intervals per fine cap and the spacing of offsets for that cap.
+It follows that
+\[
+ |Y_Q|\asymp\#\mathcal I(Q)\,l\Delta^2,\qquad
+ |Y_Q\cap B(z,u)|\lesssim u\Delta\quad(\Delta\le u\le1).
+\]
+In particular the shading constant $\gamma_{Y,1}$ of
+\cite[Definition~1.4]{WW} is bounded.
+
+Take $\varepsilon_1=10^{-3}$ and $\varepsilon_2=10^{-8}$.
+Any slope interval of length $O(\Delta^{\varepsilon_1})$ meets
+slopes from at most a bounded number of original intervals,
+even allowing the fine cap enlargement, since
+$\Delta^{\varepsilon_1}=M^{-101/200000}\ll M^{-\alpha}$.
+For any tube $D$ of dimensions $\Delta$ by $\Delta^{\varepsilon_1}$,
+the fraction of the shading it captures satisfies
+\[
+ \frac{|Y_Q\cap D|}{|Y_Q|}\lesssim
+ \frac{l\Delta^2}{\#\mathcal I(Q)\,l\Delta^2}
+     \lesssim (\log R)^2/A\lesssim \Delta^{\varepsilon_2}.
+\]
+This proves the two-ends condition. The use of lines separated in
+parameter space is essential since distinct centers can have the
+same $y_Q$.
+
+Apply Wang and Wu~\cite[Theorem~1.5, (1.4)]{WW} with line-set
+exponent one, loss $\Delta^{1/2000}$ and shading density
+$c l\Delta$ (each shading has area at least $c l\Delta^2$).
+Since the two-ends cost is $\Delta^{\varepsilon_1/2}$, we obtain
+\begin{equation}\label{eq:WW}
+ \left|\bigcup_Q Y_Q\right|
+ \gtrsim \Delta^{1/1000}(l\Delta)^{1/2}\sum_Q |Y_Q|
+ \gtrsim \Delta^{1/1000}(l\Delta)^{1/2}(qt/s)l\Delta^2 .
+\end{equation}
+Here both the union and sum run over selected centers. Each fixed
+packet contributes disks at just one slope. If its tube meets $Q$,
+then $x_Q-a_\theta y_Q$ is within $O(w/R)$ of the scaled intercept
+of that tube, since the square has side $s\le w$. All disks
+contributed by this packet together have area
+$O(R^\zeta\Delta^2)$. Comparing $C W R^\zeta\Delta^2$ with
+\eqref{eq:WW} proves \eqref{eq:incidence}, since
+$1/2000+\zeta<2/1000$.
+
+\medskip
+\noindent\emph{Two estimates for the same group.}
+The packet supremum bound gives
+\begin{equation}\label{eq:firstJ}
+ \mathcal J\lesssim K_0 qt\, l^2 R^{-1/2}/W
+                \lesssim R^{1/4+3/1000}l^{1/2},
+\end{equation}
+up to an $O(R^{-50})$ error. We used $W\lambda^2\lesssim1$,
+\eqref{eq:incidence} and $K_0\lesssim R^{1/1000}$. For each interval
+$I$ let $Y_I$ be the union of the squares in $\mathcal Q$ retaining
+$I$. The intersection $Z\cap Y_I$ has area at most $2qt$ and the
+occupancy condition in \eqref{eq:GIOW} holds for all packets of the
+class from that $I$. H\"older and \eqref{eq:GIOW} therefore give
+\begin{align}
+ \mathcal J &\lesssim R^{1/1000}(qt)^{2/3}l^{2/3}
+                 \lambda^2\sum_I W_I^{1/3}\notag\\
+ &\lesssim R^{1/1000}K_0^{2/3}(qt\,l/W)^{2/3}
+ \lesssim R^{1/2+4/1000}l^{-1/3} .\label{eq:secondJ}
+\end{align}
+In the last line we summed using
+$\sum_I W_I^{1/3}\le K_0^{2/3}W^{1/3}$ and applied
+\eqref{eq:incidence} once more. Use \eqref{eq:firstJ} for
+$l\le R^{3/10}$ and \eqref{eq:secondJ} otherwise. Both bounds give
+$\mathcal J\lesssim R^{404/1000}$. The fixed logarithmic losses
+from the selections and sums fit within \eqref{eq:broad}.
+\end{proof}
+
+\subsection{Concentration in a few directions}
+
+\begin{proof}[Proof of Proposition~\ref{prop:product}]
+By Lemma~\ref{lem:broad},
+\begin{equation}\label{eq:broadend}
+ \|K_0\mathcal B f\|_{L^2(X)}^2
+       \lesssim M^{2\alpha+(101/100)(42/100)}
+       \lesssim M^{48/100}.
+\end{equation}
+We estimate the other term of \eqref{eq:split} away from a small
+family of strips. Consider all rectangles of length $4M^{1+\delta}$
+and width $4M^{1-\alpha/2}$ with long direction in the support of
+$f$. Call one heavy if it contains at least $M^{1-\delta}$ area of
+$X$. Choose a maximal collection of heavy rectangles whose pairwise
+intersections have area in $X$ at most $M^{1-4\delta}$. For any
+finite such collection of size $P$, Cauchy--Schwarz on $X$ applied
+to the sum of their indicators gives
+\[
+ P^2 M^{2-2\delta}\lesssim M(PM+P^2 M^{1-4\delta}).
+\]
+Thus $P\lesssim M^{2\delta}$, so the selection terminates.
+
+Any unselected heavy rectangle overlaps a selected one in more than
+$M^{1-4\delta}$ area of $X$. If the angle between their axes is
+$\vartheta$ with nonzero sine, their intersection lies in a ball of
+radius $O(M^{1-\alpha/2}/|\sin\vartheta|)$. Linear growth implies
+$|\sin\vartheta|\lesssim M^{-\alpha/2+4\delta}$, a bound also true
+for parallel axes. Using the length and the fact that the rectangles
+meet shows that the whole unselected rectangle lies in a strip about
+the selected axis of width $C M^{1-\alpha/2+6\delta}$. Let $Y_f$ be
+the union of these enlarged infinite strips about all selected axes,
+and construct $Y_g$ in the same way. By transversality, each pair
+of strips from opposite families intersects inside a ball of radius
+$O(M^{1-\alpha/2+6\delta}U)$. Hence
+\begin{equation}\label{eq:strips}
+ |X\cap Y_f\cap Y_g|\lesssim
+          M^{1+10\delta-\alpha/2+b_0}\lesssim M^{1-\delta}.
+\end{equation}
+On this intersection \eqref{eq:elementary} and Cauchy--Schwarz
+bound the product integral by $C M^{(1-\delta)/2}$.
+
+Let $S=X\setminus Y_f$. For each interval $I$ carrying data choose
+a direction $p\in I$ in the support of $f$. We claim
+\begin{equation}\label{eq:narrow}
+      \|E_I\|_{L^2(\sigma)\to L^2(S)}^2
+                   \lesssim M^{1/2-\delta/4}.
+\end{equation}
+For a row of $E_I E_I^*$ at $x\in S$, write $u=|x-y|$. At
+$u\le M^{1-\delta/2}$ the kernel estimate from
+\eqref{eq:elementary} and linear growth give a row integral
+$O(M^{1/2-\delta/4})$. At $u>M^{1+\delta}$ the bound is
+$O(M^{1/2-\delta/2})$ by total area. For intermediate distances,
+center a rectangle as above at $x$ in direction $p$. It cannot
+be heavy. Inside it the row integral is at most
+$C M^{1-\delta} M^{-(1-\delta/2)/2}$.
+
+Outside the rectangle at these distances the perpendicular
+component of $x-y$ relative to $p$ has length at least
+$2M^{1-\alpha/2}$. Varying the direction over $I$ changes this
+component by at most $C M^{1+\delta-\alpha}$, of smaller order.
+The angular phase derivative thus has absolute value at least
+$M^{1-\alpha/2}$. Splitting into boundedly many monotonicity
+intervals, the first derivative test bounds the kernel by
+$C M^{-1+\alpha/2}$. The row integral here is $O(M^{\alpha/2})$.
+This proves \eqref{eq:narrow} by Schur's test. We used the kernel
+of the entire interval, irrespective of gaps in the support of $f$.
+
+Apply \eqref{eq:narrow} to $f\ind_I$ and sum the squared norms.
+By \eqref{eq:split} and \eqref{eq:broadend},
+\[
+ \|Ef\|_{L^2(S)}\lesssim M^{24/100}
+       +M^{1/4-\delta/8+b_0/2}\lesssim M^{1/4-c_0}.
+\]
+Pair with $\|Eg\|_{L^2(X)}\lesssim M^{1/4}$ from
+\eqref{eq:elementary}. Interchanging the data handles $X\setminus Y_g$.
+Together with \eqref{eq:strips} these estimates prove the proposition.
+\end{proof}
+
+\section{A long cluster and the circle operator}\label{sec:long}
+
+\begin{proposition}\label{prop:long}
+If a long cluster exists, then $n-m\gtrsim M^\beta$.
+\end{proposition}
+\begin{proof}
+Some coordinate projection of the centers in this cluster has span
+at least $M^{1-\beta}/2$. Take a maximal subset with projections
+separated by at least four, and let $X$ be the union of the unit
+balls at these centers. Write $N_X$ for their number. The projected
+centers before selection have gaps at most $20L_0$, by connectivity.
+Maximality therefore gives
+\begin{equation}\label{eq:NX}
+       M^{1-2\beta}\lesssim M^{1-\beta}/L_0\lesssim N_X\lesssim M .
+\end{equation}
+Separation on the axis gives the linear ball bound, and a connected
+graph with $O(M)$ vertices and edge lengths at most $20L_0$ has
+geometric diameter $O(M L_0)$. Thus \eqref{eq:linear} holds, even if
+different clusters are arbitrarily far apart.
+
+\medskip
+\noindent\emph{A test with a frequency gap.}
+Choose a real even nonnegative Schwartz function $\varphi_0$ with
+$\widehat\varphi_0$ supported in $B_{1/2}$ and $\varphi_0$ bounded
+below by a positive constant on $B_2$. For instance square the inverse
+transform of a nonzero smooth even nonnegative bump supported in a
+sufficiently small ball. By the definition of an active square,
+\[
+              \int_\Omega \ind_X*\varphi_0\dd x\gtrsim N_X .
+\]
+Indeed each chosen square has area at least $a_0$ in $\Omega$,
+and points in it are within distance two of all points of its ball.
+Take a smooth real even cutoff $\chi$ equal to one on $B_1$ and
+supported in $B_2$. With the convention of Section~\ref{sec:norm},
+put
+\[
+ m_0(z)=\widehat\varphi_0(z)(1-\chi(Uz)),\qquad
+ h_0=\mathcal F^{-1}m_0 .
+\]
+Rescaling and integrating by parts bound the removed kernel by
+$C U^{-2}(1+|x|/U)^{-4}$. By dyadic summation using the growth of
+$X$, its convolution with $\ind_X$ is $O(U^{-1})$ uniformly. Since
+$M/U=o(M^{1-2\beta})$, it follows that
+\begin{equation}\label{eq:pairlow}
+               \int_\Omega \ind_X*h_0\dd x\gtrsim N_X .
+\end{equation}
+
+\medskip
+\noindent\emph{The trace pairing.}
+Take $N=1$ in the definition of $L$ and set $T=V L$.
+The exponent of $1-s^2/4$ in \eqref{eq:H} is now $3/2$.
+Thus \eqref{eq:trace} and \eqref{eq:H} imply
+\[
+                 \|T\|_{\HS}^2\lesssim M,\qquad
+                 \|T\|_1\lesssim\sqrt{rM}.
+\]
+The distribution of the chord vector on the circle has Lebesgue
+density $a_2/(2\pi s\sqrt{1-s^2/4})$ for $s=|z|\in(0,2)$.
+To cancel this factor together with the symbol of $T$, set
+\[
+ B_0(z)=\frac{m_0(z)}{|z|\sqrt{1-|z|^2/4}},\qquad
+ P_0(p,q)=B_0(p-q)\widehat{\ind_X}(p-q),
+\]
+extending $B_0$ by zero off $1/U\le|z|\le1/2$. By the
+Hilbert--Schmidt pairing and Plancherel,
+\begin{align*}
+ \tr(T^*P_0)&=\frac{a_2}{4\pi}
+       \int_{\R^2}\overline{\widehat{\ind_\Omega}(z)}
+                 \widehat{\ind_X}(z)m_0(z)\dd z\\
+   &=\pi a_2\int_\Omega \ind_X*h_0\dd x\gtrsim N_X .
+\end{align*}
+Here the symbol of $T$ multiplying $\widehat{\ind_\Omega}$ is
+$s^2(1-s^2/4)/2$. Both square roots in the denominator are needed.
+
+Derivatives of $B_0$ through order four are bounded by $C U^5$
+on fixed bounded support. Consequently
+$\|\mathcal F^{-1} B_0\|_1\lesssim U^5$.
+Partition the circle into $O(U)$ arcs of length at most $1/(100U)$.
+A pair contributing to the kernel contains a chord of length in
+$[1/U,1/2]$. Since $|p\wedge q|=s\sqrt{1-s^2/4}$, the entire
+pair then satisfies the transversality in Proposition~\ref{prop:product}.
+For data on this pair, Fourier inversion expresses the block pairing
+as an integral against $\mathcal F^{-1}B_0(y)\dd y$ of
+\[
+        \int_X E(f_y)(x)\overline{E(g_y)(x)}\dd x,\qquad
+                   f_y(p)=e^{-ip\cdot y}f(p)
+\]
+with the same modulation for $g$. This preserves supports and
+norms. By \eqref{eq:product} and summation even over all $O(U^2)$
+pairs,
+\[
+       \|P_0\|_{\op}\lesssim U^7 M^{1/2-c_0}.
+\]
+Using the single trace norm of $T$ gives
+\[
+ M^{1-2\beta}\lesssim N_X\lesssim\|T\|_1\|P_0\|_{\op}
+                  \lesssim \sqrt r\,M^{1-c_0+7b_0}.
+\]
+Thus $r\gtrsim M^{2c_0-14b_0-4\beta}\gtrsim M^\beta$ by
+\eqref{eq:param}, and \eqref{eq:r} finishes the proof.
+\end{proof}
+
+\section{Returning to the variational levels}\label{sec:end}
+
+\begin{proof}[Proof of Theorems~\ref{th:main} and~\ref{th:plane}]
+For $d\ge3$ write $b=0$ for this proof. In the plane $b$ is unchanged
+by dilation, by the unitary change of variables on vector fields.
+If $b=\infty$ the one-step assertion already follows from
+\eqref{eq:r} with $G=1$. For finite $b$, the estimates of
+Section~\ref{sec:choice} and Propositions~\ref{prop:short}
+and~\ref{prop:long} imply that under a strict reverse gap
+\[
+                n-m+b\ge c_1 k^\gamma
+\]
+for sufficiently large $k$, by Lemma~\ref{lem:mass}. The constants
+and starting index are independent of $\Omega$ and $b$. Here the two
+planar arguments cover complementary cases. No addition of their
+positive indices is needed.
+
+Take $0<c\le\min(1,c_1)$ small enough that $\lceil c k^\gamma\rceil=1$
+on the finite initial range. Set
+$G=\max\{1,\lceil c k^\gamma\rceil-b\}$. Then $1\le G\le k$.
+If $G=1$, a reverse gap contradicts \eqref{eq:r}. Otherwise
+\eqref{eq:budget} gives
+\[
+          n-m+b\le G-1+b=\lceil c k^\gamma\rceil-1<c k^\gamma ,
+\]
+again a contradiction. The vanishing of $b$ for simply connected
+components was shown in Section~\ref{sec:plane}.
+\end{proof}
+
+\paragraph{Arithmetic checks.}
+The companion script verifies the exponent calculations by exact
+arithmetic, including polynomial identities and sign tests in the
+dimension parameter. It also checks finite matrix examples and the algebra
+of the weak Rellich identity. The proof of the spectral
+inequalities is analytic and does not require these computations.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+
+\bibitem{Candy}
+T. Candy,
+\href{https://doi.org/10.1007/s00208-019-01841-4}{\emph{Multi-scale bilinear restriction estimates for general phases}},
+Math. Ann. \textbf{375} (2019), nos.~1--2, 777--843.
+
+\bibitem{Fi}
+N. Filonov,
+\href{https://doi.org/10.1090/S1061-0022-05-00857-5}{\emph{On an inequality between Dirichlet and Neumann eigenvalues for the Laplace operator}},
+St. Petersburg Math. J. \textbf{16} (2005), no.~2, 413--416.
+
+\bibitem{Large}
+N. D. Filonov,
+\emph{Inequalities between Dirichlet and Neumann eigenvalues in large dimensions},
+\arxiv{2606.30120} (2026).
+
+\bibitem{FG}
+P. Freitas and M. Gama,
+\emph{On the (growing) gap between Dirichlet and Neumann eigenvalues},
+Indiana Univ. Math. J., to appear. \arxiv{2405.18079}.
+
+\bibitem{Fr}
+L. Friedlander,
+\href{https://doi.org/10.1007/BF00375590}{\emph{Some inequalities between Dirichlet and Neumann eigenvalues}},
+Arch. Rational Mech. Anal. \textbf{116} (1991), no.~2, 153--160.
+
+\bibitem{GIOW}
+L. Guth, A. Iosevich, Y. Ou and H. Wang,
+\href{https://doi.org/10.1007/s00222-019-00917-x}{\emph{On Falconer's distance set problem in the plane}},
+Invent. Math. \textbf{219} (2020), no.~3, 779--830.
+
+\bibitem{HHZ}
+H. Hu, L.-H. Huang and W. Zou,
+\emph{Ivrii's conjecture and the two-term Weyl law in the plane},
+\arxiv{2612.30032} (2026).
+
+\bibitem{LW}
+H. A. Levine and H. F. Weinberger,
+\href{https://doi.org/10.1007/BF00279862}{\emph{Inequalities between Dirichlet and Neumann eigenvalues}},
+Arch. Rational Mech. Anal. \textbf{94} (1986), no.~3, 193--208.
+
+\bibitem{LTWZ}
+Y. Li, Q. Tang, Z. Wang and H. Zhang,
+\emph{A sharp Dirichlet--Neumann eigenvalue comparison on planar Lipschitz open sets},
+\href{https://hexagonmath.org/2612.01672}{Hexagon 2612.01672} (2026).
+
+\bibitem{Roh}
+J. Rohleder,
+\href{https://doi.org/10.1007/s00208-025-03216-4}{\emph{Inequalities between Neumann and Dirichlet Laplacian eigenvalues on planar domains}},
+Math. Ann. \textbf{392} (2025), no.~4, 5553--5571.
+
+\bibitem{Sa}
+Y. Safarov,
+\href{https://doi.org/10.1007/978-3-0348-0537-7_17}{\emph{Lower bounds for the counting function of integral operators}},
+in \emph{Operator Theory, Pseudo-Differential Equations, and Mathematical Physics},
+Oper. Theory Adv. Appl. \textbf{228}, Birkh\"auser, 2013, 343--354.
+
+\bibitem{SF}
+Yu. G. Safarov and N. D. Filonov,
+\href{https://doi.org/10.1007/s10688-010-0039-5}{\emph{Asymptotic estimates of the difference between the Dirichlet and Neumann counting functions}},
+Funct. Anal. Appl. \textbf{44} (2010), no.~4, 286--294.
+
+\bibitem{WW}
+H. Wang and S. Wu,
+\href{https://doi.org/10.1007/s00208-026-03520-7}{\emph{Two-ends Furstenberg estimates in the plane}},
+Math. Ann. \textbf{395} (2026), no.~4, article~91.
+
+\bibitem{WP}
+P. Wu and Q. Peng,
+\emph{An exponential Neumann--Dirichlet index shift on arbitrary bounded open sets},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25645216}{doi:10.5281/zenodo.25645216}.
+
+\bibitem{Wu}
+S. Wu,
+\emph{Weighted $L^2$ estimates with applications to $L^p$ problems},
+\arxiv{2506.02650} (2026).
+
+\end{thebibliography}
+\end{document}
